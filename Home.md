@@ -5,7 +5,6 @@
 1. See also
 1. References
 1. External links
-1. Additional references
 
 # Overview
 This package provides the source code for installation of molecular GSM.
