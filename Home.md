@@ -3,7 +3,7 @@
 1. Overview
 1. Installation
 1. Geometry optimization
-1. Running a growing stirng calculation
+1. Running a growing string calculation
 1. See also
 1. References
 1. External links
