@@ -73,20 +73,20 @@ Once you have the above files and details about your calculations you can genera
 * Exclamation point (!) indicates that the line is commented out. QChem will not read the line.
 ```bash
 $rem	
-JOBTYPE	Tells QChem which type of job is being ran
-EXCHANGE	Defines the density functional being used
-! CORRELATION	Specifies the use of an optional correlation functional
-! UNRESTRICTED	Defines if calculation uses restricted or unrestricted DFT
-SCF_ALGORITHM	Specifies the SCF algorithm used in QChem
-SCF_MAX_CYCLES	max # SCF cycles before convergence failure
-BASIS	Indicates the basis set being used
-ECP	Effective Core Potential being used on heavy atoms
+JOBTYPE	                        #Tells QChem which type of job is being ran
+EXCHANGE	                #Defines the density functional being used
+! CORRELATION	                #Specifies the use of an optional correlation functional
+! UNRESTRICTED	                #Defines if calculation uses restricted or unrestricted DFT
+SCF_ALGORITHM	                #Specifies the SCF algorithm used in QChem
+SCF_MAX_CYCLES	                #max number of SCF cycles before convergence failure
+BASIS	                        #Indicates the basis set being used
+ECP	                        #Effective Core Potential being used on heavy atoms
 WAVEFUNCTION_ANALYSIS	
-GEOM_OPT_MAX_CYCLES	max # geom opts before the optimization fails
-scf_convergence	convergence threshold for SCF cycles	
-SYM_IGNORE	Indicates if symmetry is ignored	
-SYMMETRY	Indicates if symmetry is turned on	
-molden_format	Prints xyz coordinates in molden format in the output file
+GEOM_OPT_MAX_CYCLES	        #max number of geom opts before the optimization fails
+scf_convergence	                #convergence threshold for SCF cycles	
+SYM_IGNORE	                #Indicates if symmetry is ignored	
+SYMMETRY	                #Indicates if symmetry is turned on	
+molden_format	                #Prints xyz coordinates in molden format in the output file
 $end	
 $molecule	
 0 1	Charge | Multiplicity
