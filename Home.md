@@ -29,7 +29,7 @@ In order to run reaction path finding calculations, you first need to generate t
 
 See images below for more details:
 
-@@@@ADD IMAGES
+[[images/avogadro-tools.png]]
 
 **Avogadro Tools**
 
