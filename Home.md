@@ -71,7 +71,7 @@ Sample files can be found @@@@
 Once you have the above files and details about your calculations you can generate your input file. The file "q001.template.inp" @@@ is a template file for optimization calculations.
 
 * Exclamation point (!) indicates that the line is commented out. QChem will not read the line.
-``bash
+```bash
 $rem	
 JOBTYPE	Tells QChem which type of job is being ran
 EXCHANGE	Defines the density functional being used
