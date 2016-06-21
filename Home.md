@@ -90,7 +90,7 @@ molden_format	                #Prints xyz coordinates in molden format in the ou
 $end	
 $molecule	
 0 1                             #Charge | Multiplicity
-#Cartesian coordinates of structure
+#Cartesian coordinates of structure goes here
 $end
 ```
 To generate your input file, copy this file to a new one with the designated name of your choice. Then edit your new file and fill in the appropriate levels of theory etc. for your calculation.
