@@ -29,17 +29,19 @@ In order to run reaction path finding calculations, you first need to generate t
 
 See images below for more details:
 
+**Avogadro Tools**
 [[images/avogadro-tools.png]]
 
-**Avogadro Tools**
-
 **Optimize Structures Before Saving**
+[[images/avogadro-geomOpt.png]]
 
 **Double check structures before saving**
 
 _Poor_ starting structure guess
+[[images/poor.png]]
 
 _Good_ starting structure guess
+[[images/good.png]]
 
 Both structures above are optimized; the bottom one is lower in energy though.
 
@@ -49,7 +51,7 @@ The .xyz file you save holds the Cartesian coordinates that define the structure
 
 ###Step 2: Setting Up Your Input Files
 In order to run an optimization you need the following files:
-1. An input file that contains the Cartesian coordinates of the input structure (generated above)
+1. Cartesian coordinates of the input structure (generated above)
 2. q001.template.inp
 3. submitall.qsh
 4. getOptEnergy
@@ -57,20 +59,21 @@ In order to run an optimization you need the following files:
 
 Sample files can be found @@@@
 
-3. Knowledge of the appropriate levels of theory to run your calculation at:
+6. Knowledge of the appropriate levels of theory to run your calculation at:
+    * Density functional (ex. B3LYP)
+        * Exchange Functional
+        * Correlation Functional
+    * Basis set (ex. 6-31+G*)
+    * Restricted or Unrestricted DFT
+    * Effective Core Potential (ECP) for heavy atoms
+    * The charge of your structure
+    * The spin multiplicity of your structure
+Once you have the above files and details about your calculations you can generate your input file. The file "q001.template.inp" @@@ is a template file for optimization calculations.
 
-Density functional (ex. B3LYP)
-Exchange Functional
-Correlation Functional
-Basis set (ex. 6-31+G*)
-Restricted or Unrestricted DFT
-Effective Core Potential (ECP) for heavy atoms
-The charge of your structure
-The spin multiplicity of your structure
-Once you have the above files, and details about your calculations you can generate your input file.
-The file q001.template.inp is a template file for optimization calculations.
 Blank input file with explanations in red
+
 * Exclamation point (!) indicates that the line is commented out. QChem will not read the line.
+```bash
 $rem	
 JOBTYPE	Tells QChem which type of job is being ran
 EXCHANGE	Defines the density functional being used
@@ -90,15 +93,13 @@ $end
 $molecule	
 0 1	Charge | Multiplicity
 Cartesian coordinates of structure
-$end	
-To generate your input file copy this file to a new one with the designated name of your choice.
-Example: cp q001.template.inp q002.methane.inp
-Then edit your new file and fill in the appropriate levels of theory etc. for your calculation.
+$end
+```
+To generate your input file, copy this file to a new one with the designated name of your choice. Then edit your new file and fill in the appropriate levels of theory etc. for your calculation.
 
-#Example
-Acetic Acid geometry optimization run using the following levels of theory
-B3LYP density functional, restricted DFT, LANL2DZ basis set, neutral molecule, spin multiplicity of 1
-
+###Example: Acetic Acid geometry optimization run using the following levels of theory
+B3LYP density functional, restricted DFT, LANL2DZ basis set, neutral molecule, spin multiplicity of 1.
+```bash
 $rem
 JOBTYPE OPT
 EXCHANGE B3LYP
@@ -127,3 +128,35 @@ H     0.03663      1.51185    -0.89846
 H     0.03663      1.51185     0.89846
 H    -0.05498    -1.88701     0.00000
 $end
+```
+###Step 3: Setting up the submit script and submitting jobs to the queue
+
+Once your input file is generated, you can run optimizations using QChem by submitting jobs to the queue through using the “submitall.qsh” @@@ script as shown below:
+```bash
+#PBS -t 2
+#PBS -l nodes=1:ppn=2 -l pmem=2000MB -l walltime=24:00:00
+
+ID=`printf “%0*d\n” 3 ${PBS_ARRAYID}`
+#i=$PBS_ARRAYID
+
+source /export/zimmerman/paulzim/qchem/qchemjan42013c/paul.set.local
+
+cd $PBS_O_WORKDIR
+
+name=`ls q$ID*.inp`
+
+qchem -np 2 $name $name.out
+```
+
+* #PBS –t : Indicates the jobs you want to run. It refers to the input file number (q002.methane.inp). You can specify a range or series of files. (ex. “#PBS –t 2-10” or “#PBS –t 2,5,7”)
+* ID=`printf “%0*d\n” 3 ${PBS_ARRAYID}` : Indicates the ID of the file by looking at the 3 digits indicated at in the input file.
+* source /export/zimmerman/paulzim/qchem/qchemjan42013c/paul.set.local : Sources QChem. Make sure to use the correct path based on the queue you are submitting your jobs to (zimmerman vs. guest, …)
+* name=`ls q$ID*.inp` : Sets the file name
+* qchem -np 2 $name $name.out : Indicates the number of processors (np) QChem is using. np in this line needs to match ppn in 
+* #PBS –l line.
+For more information on submitting jobs to the queue see the “Workstation Setup” @@@ tutorial.
+
+###Step 4: Viewing your output file
+
+Once your optimization calculations finish, you then need to look at the output. Output files will have the .out extension. QChem will show a message at the end of the output file indicating successful optimization.
+You can then run the getOptEnergy and makeXYZ executables to obtain the energy of the structure in Hartrees and xyz file of the final optimized geometry, respectively. Once you have completed the geometry optimizations you can use it to search for reaction paths.
