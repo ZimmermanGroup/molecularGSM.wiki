@@ -51,16 +51,13 @@ Both structures above are optimized; the bottom one is lower in energy though.
 The .xyz file you save holds the Cartesian coordinates that define the structure you generated. These coordinates will be used for DFT geometry optimizations using QChem.
 
 ###Step 2: Setting Up Your Input Files
-In order to run an optimization you need the following files:
+In order to run an optimization you need the following files (sample files can be found @@@@):
 
 1. Cartesian coordinates of the input structure (generated above)
 2. q001.template.inp
 3. submitall.qsh
 4. getOptEnergy
 5. makeXYZ
-
-Sample files can be found @@@@
-
 6. Knowledge of the appropriate levels of theory to run your calculation at:
     * Density functional (ex. B3LYP)
         * Exchange Functional
