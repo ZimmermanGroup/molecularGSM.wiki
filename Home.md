@@ -51,7 +51,7 @@ Both structures above are optimized; the bottom one is lower in energy though.
 The .xyz file you save holds the Cartesian coordinates that define the structure you generated. These coordinates will be used for DFT geometry optimizations using QChem.
 
 ###Step 2: Setting Up Your Input Files
-In order to run an optimization you need the following files (sample files can be found @@@@):
+In order to run an optimization you need the following files (sample files can be found [here](https://github.com/ZimmermanGroup/molecularGSM/tree/master/tutorial/geometryOptimization)):
 
 1. Cartesian coordinates of the input structure (generated above)
 2. q001.template.inp
@@ -67,7 +67,7 @@ In order to run an optimization you need the following files (sample files can b
     * Effective Core Potential (ECP) for heavy atoms
     * The charge of your structure
     * The spin multiplicity of your structure
-Once you have the above files and details about your calculations you can generate your input file. The file "q001.template.inp" @@@ is a template file for optimization calculations.
+Once you have the above files and details about your calculations you can generate your input file. The file "[q001.template.inp](https://github.com/ZimmermanGroup/molecularGSM/blob/master/tutorial/geometryOptimization/q001.template.inp)" is a template file for optimization calculations.
 
 * Exclamation point (!) indicates that the line is commented out (QChem will not read the line).
 ```bash
@@ -130,7 +130,7 @@ $end
 ```
 ###Step 3: Setting up the submit script and submitting jobs to the queue
 
-Once your input file is generated, you can run optimizations using QChem by submitting jobs to the queue through using the “submitall.qsh” @@@ script as shown below:
+Once your input file is generated, you can run optimizations using QChem by submitting jobs to the queue through using the “[submitall.qsh](https://github.com/ZimmermanGroup/molecularGSM/blob/master/tutorial/geometryOptimization/submitall.qsh)” script as shown below:
 ```bash
 #PBS -t 2
 #PBS -l nodes=1:ppn=2 -l pmem=2000MB -l walltime=24:00:00
@@ -152,7 +152,7 @@ qchem -np 2 $name $name.out
 * ```source /export/zimmerman/paulzim/qchem/qchemjan42013c/paul.set.local``` : Sources QChem. Make sure to use the correct path based on the queue you are submitting your jobs to (zimmerman vs. guest, …)
 * ```name=`ls q$ID*.inp` ``` : Sets the file name
 * ```qchem -np 2 $name $name.out``` : Indicates the number of processors (np) QChem is using. np in this line needs to match ppn in ```#PBS –l``` line.
-For more information on submitting jobs to the queue see the “Workstation Setup” @@@ tutorial.
+For more information on submitting jobs to the queue see the “Workstation Setup” (TODO) tutorial.
 
 ###Step 4: Viewing your output file
 
