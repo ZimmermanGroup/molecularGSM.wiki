@@ -101,24 +101,26 @@ To generate your input file, copy this file to a new one with the designated nam
 B3LYP density functional, restricted DFT, LANL2DZ basis set, neutral molecule, spin multiplicity of 1.
 ```bash
 $rem
-JOBTYPE OPT
-EXCHANGE B3LYP
-! CORRELATION PBE
-! UNRESTRICTED TRUE
-SCF_ALGORITHM diis
-SCF_MAX_CYCLES 150
-BASIS LANL2DZ
-ECP LANL2DZ
-WAVEFUNCTION_ANALYSIS FALSE 
-GEOM_OPT_MAX_CYCLES 300 
-scf_convergence 6 
-SYM_IGNORE TRUE 
-SYMMETRY FALSE
-molden_format true 
+JOBTYPE **OPT**
+EXCHANGE **B3LYP**
+! CORRELATION **PBE**
+! UNRESTRICTED **TRUE**
+SCF_ALGORITHM **diis**
+SCF_MAX_CYCLES **150**
+BASIS **LANL2DZ**
+ECP **LANL2DZ**
+WAVEFUNCTION_ANALYSIS **FALSE** 
+GEOM_OPT_MAX_CYCLES **300**
+
+scf_convergence **6** 
+
+SYM_IGNORE **TRUE** 
+SYMMETRY **FALSE**
+molden_format **true** 
 $end
 
 $molecule
-0   1
+**0   1
 O    -1.93776     -0.72249     0.00000
 C    -0.83158     -0.21089    -0.00000
 O     0.28198     -0.96655    -0.00000
@@ -126,7 +128,7 @@ C    -0.52791      1.25073    -0.00000
 H    -1.46497      1.81470    -0.00000
 H     0.03663      1.51185    -0.89846
 H     0.03663      1.51185     0.89846
-H    -0.05498    -1.88701     0.00000
+H    -0.05498    -1.88701     0.00000**
 $end
 ```
 ###Step 3: Setting up the submit script and submitting jobs to the queue
