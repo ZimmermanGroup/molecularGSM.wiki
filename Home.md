@@ -52,6 +52,7 @@ The .xyz file you save holds the Cartesian coordinates that define the structure
 
 ###Step 2: Setting Up Your Input Files
 In order to run an optimization you need the following files:
+
 1. Cartesian coordinates of the input structure (generated above)
 2. q001.template.inp
 3. submitall.qsh
