@@ -148,12 +148,11 @@ name=`ls q$ID*.inp`
 qchem -np 2 $name $name.out
 ```
 
-* #PBS –t : Indicates the jobs you want to run. It refers to the input file number (q002.methane.inp). You can specify a range or series of files. (ex. “#PBS –t 2-10” or “#PBS –t 2,5,7”)
-* ID=`printf “%0*d\n” 3 ${PBS_ARRAYID}` : Indicates the ID of the file by looking at the 3 digits indicated at in the input file.
-* source /export/zimmerman/paulzim/qchem/qchemjan42013c/paul.set.local : Sources QChem. Make sure to use the correct path based on the queue you are submitting your jobs to (zimmerman vs. guest, …)
-* name=`ls q$ID*.inp` : Sets the file name
-* qchem -np 2 $name $name.out : Indicates the number of processors (np) QChem is using. np in this line needs to match ppn in 
-* #PBS –l line.
+* ```#PBS –t``` : Indicates the jobs you want to run. It refers to the input file number (q002.methane.inp). You can specify a range or series of files. (ex. “#PBS –t 2-10” or “#PBS –t 2,5,7”)
+* ```ID=`printf “%0*d\n” 3 ${PBS_ARRAYID}` ``` : Indicates the ID of the file by looking at the 3 digits indicated at in the input file.
+* ```source /export/zimmerman/paulzim/qchem/qchemjan42013c/paul.set.local``` : Sources QChem. Make sure to use the correct path based on the queue you are submitting your jobs to (zimmerman vs. guest, …)
+* ```name=`ls q$ID*.inp` ``` : Sets the file name
+* ```qchem -np 2 $name $name.out``` : Indicates the number of processors (np) QChem is using. np in this line needs to match ppn in ```#PBS –l``` line.
 For more information on submitting jobs to the queue see the “Workstation Setup” @@@ tutorial.
 
 ###Step 4: Viewing your output file
