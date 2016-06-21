@@ -74,23 +74,23 @@ Once you have the above files and details about your calculations you can genera
 ```bash
 $rem	
 JOBTYPE	                        #Tells QChem which type of job is being ran
-EXCHANGE	                #Defines the density functional being used
+EXCHANGE                        #Defines the density functional being used
 ! CORRELATION	                #Specifies the use of an optional correlation functional
 ! UNRESTRICTED	                #Defines if calculation uses restricted or unrestricted DFT
 SCF_ALGORITHM	                #Specifies the SCF algorithm used in QChem
 SCF_MAX_CYCLES	                #max number of SCF cycles before convergence failure
 BASIS	                        #Indicates the basis set being used
-ECP	                        #Effective Core Potential being used on heavy atoms
+ECP                             #Effective Core Potential being used on heavy atoms
 WAVEFUNCTION_ANALYSIS	
-GEOM_OPT_MAX_CYCLES	        #max number of geom opts before the optimization fails
+GEOM_OPT_MAX_CYCLES             #max number of geom opts before the optimization fails
 scf_convergence	                #convergence threshold for SCF cycles	
-SYM_IGNORE	                #Indicates if symmetry is ignored	
-SYMMETRY	                #Indicates if symmetry is turned on	
+SYM_IGNORE                      #Indicates if symmetry is ignored	
+SYMMETRY                        #Indicates if symmetry is turned on	
 molden_format	                #Prints xyz coordinates in molden format in the output file
 $end	
 $molecule	
-0 1	Charge | Multiplicity
-Cartesian coordinates of structure
+0 1                             #Charge | Multiplicity
+#Cartesian coordinates of structure
 $end
 ```
 To generate your input file, copy this file to a new one with the designated name of your choice. Then edit your new file and fill in the appropriate levels of theory etc. for your calculation.
