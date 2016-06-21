@@ -70,8 +70,6 @@ Sample files can be found @@@@
     * The spin multiplicity of your structure
 Once you have the above files and details about your calculations you can generate your input file. The file "q001.template.inp" @@@ is a template file for optimization calculations.
 
-Blank input file with explanations in red
-
 * Exclamation point (!) indicates that the line is commented out. QChem will not read the line.
 ``bash
 $rem	
@@ -118,9 +116,9 @@ SYM_IGNORE TRUE
 SYMMETRY FALSE
 molden_format true
 $end
-```
+
 $molecule
-**0   1
+0   1
 O    -1.93776     -0.72249     0.00000
 C    -0.83158     -0.21089    -0.00000
 O     0.28198     -0.96655    -0.00000
@@ -128,9 +126,9 @@ C    -0.52791      1.25073    -0.00000
 H    -1.46497      1.81470    -0.00000
 H     0.03663      1.51185    -0.89846
 H     0.03663      1.51185     0.89846
-H    -0.05498    -1.88701     0.00000**
+H    -0.05498    -1.88701     0.00000
 $end
-
+```
 ###Step 3: Setting up the submit script and submitting jobs to the queue
 
 Once your input file is generated, you can run optimizations using QChem by submitting jobs to the queue through using the “submitall.qsh” @@@ script as shown below:
