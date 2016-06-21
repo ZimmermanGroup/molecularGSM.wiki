@@ -73,7 +73,7 @@ Once you have the above files and details about your calculations you can genera
 Blank input file with explanations in red
 
 * Exclamation point (!) indicates that the line is commented out. QChem will not read the line.
-```bash
+
 $rem	
 JOBTYPE	Tells QChem which type of job is being ran
 EXCHANGE	Defines the density functional being used
@@ -94,7 +94,7 @@ $molecule
 0 1	Charge | Multiplicity
 Cartesian coordinates of structure
 $end
-```
+
 To generate your input file, copy this file to a new one with the designated name of your choice. Then edit your new file and fill in the appropriate levels of theory etc. for your calculation.
 
 ###Example: Acetic Acid geometry optimization run using the following levels of theory
