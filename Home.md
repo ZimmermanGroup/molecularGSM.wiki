@@ -19,6 +19,7 @@ The geometry optimization for molecules in gas phase is divided into 4 steps. Th
 
 ###Step 1: Structure Generation
 In order to run reaction path finding calculations, you first need to generate the input structure(s). To do this, you need a visualization software such as Avogadro. When using Avogadro (or any other type of visualization software):
+
 1. Draw your structure using the drawing tools
 2. Check that all atoms are the correct element
 3. Check that all atoms are connected to the appropriate number of hydrogen atoms (or other atoms)
