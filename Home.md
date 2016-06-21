@@ -99,7 +99,7 @@ To generate your input file, copy this file to a new one with the designated nam
 
 ###Example: Acetic Acid geometry optimization run using the following levels of theory
 B3LYP density functional, restricted DFT, LANL2DZ basis set, neutral molecule, spin multiplicity of 1.
-```bash
+
 $rem
 JOBTYPE **OPT**
 EXCHANGE **B3LYP**
@@ -130,7 +130,7 @@ H     0.03663      1.51185    -0.89846
 H     0.03663      1.51185     0.89846
 H    -0.05498    -1.88701     0.00000**
 $end
-```
+
 ###Step 3: Setting up the submit script and submitting jobs to the queue
 
 Once your input file is generated, you can run optimizations using QChem by submitting jobs to the queue through using the “submitall.qsh” @@@ script as shown below:
