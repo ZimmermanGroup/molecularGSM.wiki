@@ -161,3 +161,18 @@ You can then run the getOptEnergy and makeXYZ executables to obtain the energy o
 
 #Running a growing string calculation
 
+##General overview of the GSM and SSM
+
+As this is most likely the first time you have used the growing string methods, we would encourage you to spend 
+a moment to learn how the software operates. Please see the most recent literature papers detailing the functionality 
+of the GSM software. As these are fairly technical, please also discuss the program with labmates  We have included 
+a very general overview of the method here.
+
+The growing string method is a coordinate driving transition state search algorithm developed for use in the 
+Zimmerman group. It is a state-of-the-art transition state (TS) finding method that should operate without much user 
+interaction. Depending on the method the user input varies: for the single ended method the starting structure 
+and bonding changes are required, for the double ended method the start and end point are required (no specific 
+bonding changes need to be input by the user).
+
+The method takes the input information and generates a string of “nodes”. These nodes represent various geometric 
+conformations along the reaction tangent (the path that the reaction is taking place) (__Figure 1__).
