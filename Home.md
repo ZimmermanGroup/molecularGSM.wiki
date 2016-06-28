@@ -161,7 +161,7 @@ You can then run the getOptEnergy and makeXYZ executables to obtain the energy o
 
 #Running a growing string calculation
 
-##General overview of the GSM and SSM
+###General overview of the GSM and SSM
 
 As this is most likely the first time you have used the growing string methods, we would encourage you to spend 
 a moment to learn how the software operates. Please see the most recent literature papers detailing the functionality 
@@ -192,3 +192,16 @@ and return the output to the user. No further optimization of the transition sta
 who use this software utilize more traditional methods to obtain a more exact transition state. Typical results 
 with the redundant optimization have been only marginal improvements of ~1 kcal mol<sup>-1</sup> 
 (don’t cite this, it is an estimate).
+
+The next sections will outline specific user interaction with the software, how to setup the input file, and 
+common mistakes. Obviously if there are ever any questions a fellow lab member can be contacted for assistance.
+
+###Getting started
+
+####Should I use double-ended GSM (GSM) or single-ended GSM (SSM)?
+
+In general, ask yourself the following questions before choosing a particular string method:
+..*Do you know the end point (final product) of the string you are searching for?
+..*Do you have the structure optimized for the product of your reaction?
+..*Are the coordinates of the reaction (the bonds/angles/torsions) difficult to define?
+..*Are you searching for a single product with a known final conformation?
