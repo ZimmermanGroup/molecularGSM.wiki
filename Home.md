@@ -190,5 +190,5 @@ As the string is evaluated all of the nodes are optimized repeatedly until the c
 is met. At this point the software will evaluate the “exact transition state”. If successful the run will complete 
 and return the output to the user. No further optimization of the transition state is needed; however, some groups 
 who use this software utilize more traditional methods to obtain a more exact transition state. Typical results 
-with the redundant optimization have been only marginal improvements of <1 kcal mol-1 
+with the redundant optimization have been only marginal improvements of <1 kcal mol<sup>-1</sup> 
 (don’t cite this, it is an estimate).
