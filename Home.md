@@ -175,4 +175,20 @@ and bonding changes are required, for the double ended method the start and end 
 bonding changes need to be input by the user).
 
 The method takes the input information and generates a string of “nodes”. These nodes represent various geometric 
-conformations along the reaction tangent (the path that the reaction is taking place) (__Figure 1__).
+conformations along the reaction tangent (the path that the reaction is taking) (__Figure 1__).
+
+[[images/molgsmFig1.png]]
+
+__Figure 1__. The left picture shows the addition of nodes on the string connecting the starting and end point of an 
+example GSM run. As more nodes are added and subsequently optimized, the string begins to converge toward the 
+transition state. Note how the nodes in the energy diagram on the right increase in energy as they get closer 
+to the transition state. This is considered a good profile for evaluation of a single elementary step. In the 
+final portions of a growing string run, the software takes the highest energy node and optimizes the structure 
+along the reaction path toward the transition state.
+
+As the string is evaluated all of the nodes are optimized repeatedly until the convergence threshold (in inpfileq) 
+is met. At this point the software will evaluate the “exact transition state”. If successful the run will complete 
+and return the output to the user. No further optimization of the transition state is needed; however, some groups 
+who use this software utilize more traditional methods to obtain a more exact transition state. Typical results 
+with the redundant optimization have been only marginal improvements of <1 kcal mol-1 
+(don’t cite this, it is an estimate).
