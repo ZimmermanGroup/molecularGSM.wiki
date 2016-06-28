@@ -201,7 +201,7 @@ common mistakes. Obviously if there are ever any questions a fellow lab member c
 ####Should I use double-ended GSM (GSM) or single-ended GSM (SSM)?
 
 In general, ask yourself the following questions before choosing a particular string method:
-..*Do you know the end point (final product) of the string you are searching for?
-..*Do you have the structure optimized for the product of your reaction?
-..*Are the coordinates of the reaction (the bonds/angles/torsions) difficult to define?
-..*Are you searching for a single product with a known final conformation?
+* Do you know the end point (final product) of the string you are searching for?
+* Do you have the structure optimized for the product of your reaction?
+* Are the coordinates of the reaction (the bonds/angles/torsions) difficult to define?
+* Are you searching for a single product with a known final conformation?
