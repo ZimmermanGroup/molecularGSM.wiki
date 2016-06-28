@@ -158,3 +158,6 @@ For more information on submitting jobs to the queue see the “Workstation Setu
 
 Once your optimization calculations finish, you then need to look at the output. Output files will have the .out extension. QChem will show a message at the end of the output file indicating successful optimization.
 You can then run the getOptEnergy and makeXYZ executables to obtain the energy of the structure in Hartrees and xyz file of the final optimized geometry, respectively. Once you have completed the geometry optimizations you can use it to search for reaction paths.
+
+#Running a growing string calculation
+
