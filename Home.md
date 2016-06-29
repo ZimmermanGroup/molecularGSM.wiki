@@ -246,6 +246,12 @@ files into your home directory (or wherever you plan on running the GSM). A numb
 created along with the final stringfile, make sure that your directory is specific enough that the 
 files generated will be easy to distinguish.
 
-	__A template directory can be found in:__
+&nbsp;&nbsp;&nbsp;&nbsp;__A template directory can be found in:__
 
-	/export/zimmerman/ipendlet/GSM_Files/GSM_template
+&nbsp;&nbsp;&nbsp;&nbsp;/export/zimmerman/ipendlet/GSM_Files/GSM_template
+
+Please note that the GSM in this directory might not be the most cutting edge. Check the directory update date 
+by using the ls –la command. The only file that absolutely needs to be updated is the gfstringq.exe file, but 
+you may also need a recent version of “inpfileq” to use new functionalities added to the growing string. 
+
+
