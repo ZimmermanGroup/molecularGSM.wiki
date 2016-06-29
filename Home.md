@@ -205,3 +205,40 @@ In general, ask yourself the following questions before choosing a particular st
 * Do you have the structure optimized for the product of your reaction?
 * Are the coordinates of the reaction (the bonds/angles/torsions) difficult to define?
 * Are you searching for a single product with a known final conformation?
+
+If you answered yes to any of these questions, then the best bet is probably the double ended growing string method. 
+For all other cases we would advise attempting the single ended method first. While the success rate (finding the 
+final product and transition state) is a bit less reliable for the single ended method, the results tend to be 
+obtained faster and with less input from the user. 
+
+Finally, I will end this introduction by saying that if you have any questions about any of the information found 
+in this tutorial, please feel free to contact another senior member of the group for a more detailed explanation.
+
+__Coming together is a beginning; keeping together is progress; working together is success. –Henry Ford__
+
+###Growing String Method (GSM)
+
+####Important notes moving forward:
+
+In cases where one has elected to use the GSM, you must be certain about the numbering of atoms in the XYZ file. 
+To elaborate, your input parameters (the two starting XYZ files containing the starting material and the product 
+of the transformation) need to have the atoms arranged in the same order. If this is not done correctly, the GSM 
+will not locate the transition state you are looking for.
+
+[[images/molgsmFig1.png]]
+
+Obtaining pairs of reactant/product geometries with the correct (matching) atomic arrangement can be achieved 
+in Avogadro and other molecular editors. One can achieve this in Avogadro by adding/removing bonds from the 
+starting structure that correspond to the product/intermediate structure. It is important to avoid 
+adding/deleting atoms as this reorders the atoms within the XYZ file. Lastly, using the force field 
+optimization option in Avogadro should give you an approximate geometry for the product 
+(with the correct order of atoms in the XYZ file) that can be optimized in QChem.
+
+Continue reading once you are certain that you have obtained the correct starting structures. There is no 
+shortcut for rearranging XYZ files yet (maybe you can develop one [in C++ preferably]!), for now just do 
+it by hand. This can be quite tricky but is vital for the GSM to function. If you are deterred by this 
+prospect, skip ahead to the SSM section.
+
+####Setting up the GSM
+
+
