@@ -225,7 +225,7 @@ To elaborate, your input parameters (the two starting XYZ files containing the s
 of the transformation) need to have the atoms arranged in the same order. If this is not done correctly, the GSM 
 will not locate the transition state you are looking for.
 
-[[images/molgsmFig1.png]]
+[[images/molgsmFig2.png]]
 
 Obtaining pairs of reactant/product geometries with the correct (matching) atomic arrangement can be achieved 
 in Avogadro and other molecular editors. One can achieve this in Avogadro by adding/removing bonds from the 
@@ -241,4 +241,11 @@ prospect, skip ahead to the SSM section.
 
 ####Setting up the GSM
 
+First copy a template directory containing the most recent version of the GSM along with the necessary 
+files into your home directory (or wherever you plan on running the GSM). A number of files will be 
+created along with the final stringfile, make sure that your directory is specific enough that the 
+files generated will be easy to distinguish.
 
+	__A template directory can be found in:__
+
+	/export/zimmerman/ipendlet/GSM_Files/GSM_template
