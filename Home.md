@@ -161,7 +161,7 @@ You can then run the getOptEnergy and makeXYZ executables to obtain the energy o
 
 #Running a growing string calculation
 
-###General overview of the GSM and SSM
+###General overview of the DE-GSM and SE-GSM
 
 As this is most likely the first time you have used the growing string methods, we would encourage you to spend 
 a moment to learn how the software operates. Please see the most recent literature papers detailing the functionality 
@@ -180,7 +180,7 @@ conformations along the reaction tangent (the path that the reaction is taking) 
 [[images/molgsmFig1.png]]
 
 __Figure 1__. The left picture shows the addition of nodes on the string connecting the starting and end point of an 
-example GSM run. As more nodes are added and subsequently optimized, the string begins to converge toward the 
+example DE-GSM run. As more nodes are added and subsequently optimized, the string begins to converge toward the 
 transition state. Note how the nodes in the energy diagram on the right increase in energy as they get closer 
 to the transition state. This is considered a good profile for evaluation of a single elementary step. In the 
 final portions of a growing string run, the software takes the highest energy node and optimizes the structure 
@@ -198,7 +198,7 @@ common mistakes. Obviously if there are ever any questions a fellow lab member c
 
 ###Getting started
 
-####Should I use double-ended GSM (GSM) or single-ended GSM (SSM)?
+####Should I use double-ended GSM (DE-GSM) or single-ended GSM (SE-GSM)?
 
 In general, ask yourself the following questions before choosing a particular string method:
 * Do you know the end point (final product) of the string you are searching for?
@@ -216,13 +216,13 @@ in this tutorial, please feel free to contact another senior member of the group
 
 __Coming together is a beginning; keeping together is progress; working together is success. –Henry Ford__
 
-###Growing String Method (GSM)
+###Doulbe-ended Growing String Method (DE-GSM)
 
 ####Important notes moving forward:
 
-In cases where one has elected to use the GSM, you must be certain about the numbering of atoms in the XYZ file. 
+In cases where one has elected to use the DE-GSM, you must be certain about the numbering of atoms in the XYZ file. 
 To elaborate, your input parameters (the two starting XYZ files containing the starting material and the product 
-of the transformation) need to have the atoms arranged in the same order. If this is not done correctly, the GSM 
+of the transformation) need to have the atoms arranged in the same order. If this is not done correctly, the DE-GSM 
 will not locate the transition state you are looking for.
 
 [[images/molgsmFig2.png]]
@@ -236,13 +236,13 @@ optimization option in Avogadro should give you an approximate geometry for the 
 
 Continue reading once you are certain that you have obtained the correct starting structures. There is no 
 shortcut for rearranging XYZ files yet (maybe you can develop one [in C++ preferably]!), for now just do 
-it by hand. This can be quite tricky but is vital for the GSM to function. If you are deterred by this 
-prospect, skip ahead to the SSM section.
+it by hand. This can be quite tricky but is vital for the DE-GSM to function. If you are deterred by this 
+prospect, skip ahead to the SE-GSM section.
 
-####Setting up the GSM
+####Setting up the DE-GSM
 
 First copy a template directory containing the most recent version of the GSM along with the necessary 
-files into your home directory (or wherever you plan on running the GSM). A number of files will be 
+files into your home directory (or wherever you plan on running the DE-GSM). A number of files will be 
 created along with the final stringfile, make sure that your directory is specific enough that the 
 files generated will be easy to distinguish.
 
@@ -250,8 +250,84 @@ files generated will be easy to distinguish.
 
 &nbsp;&nbsp;&nbsp;&nbsp;/export/zimmerman/ipendlet/GSM_Files/GSM_template
 
-Please note that the GSM in this directory might not be the most cutting edge. Check the directory update date 
+Please note that the DE-GSM in this directory might not be the most updated version. Check the directory update date 
 by using the ls –la command. The only file that absolutely needs to be updated is the gfstringq.exe file, but 
 you may also need a recent version of “inpfileq” to use new functionalities added to the growing string. 
+
+Copy the directory to where you would like to run the job and create your queue submission script through the 
+following command:
+
+	$ ./qmakeg
+
+This should generate a qsub file in the scratch directory named go_gsm_dft.qsh. We will come back to this file 
+shortly. Also, one can change the qmakeg file to produce the disired qsub file in the scratch directory.
+
+Take your optimized reactant and product files and put them together through the “cat” command:
+
+	$ cat test1.xyz test2.xyz >> scratch/initial0001.xyz 
+
+Or by using a text editor such as vim. Additional input files are named sequentially: initial0002.xyz, 
+initial0003.xyz … etc. The test1.xyz file is a stand-in for your starting molecule file.
+
+Because DE-GSM invokes QChem for the optimization of nodes along the string that represents the reaction path, it 
+is important to indicate the correct charge and multiplicity for the structures provided in the 
+“initial####.xyz” files as well as the level of theory (functional/basis set). The template directory provided 
+contains a file called “qstart” where you can input the charge, multiplicity, and level of theory. This file 
+uses the same format as QChem, so you should know where to input the charge, multiplicity, density functional, 
+and basis set.
+
+From here follow the instructions above outlining the use of the qsub file. All of the default settings should 
+be fine as long as the directories are copied. For more advanced functionality and debugging please consult 
+the advanced section below.
+
+###Single-ended Growing String Method (SE-GSM)
+
+First copy a template directory containing the most recent version of the growing string (gfstringq.exe) along 
+with the necessary files into your home directory (or wherever you plan on running the SE-GSM).  A number of 
+files will be created along with the final stringfile, make sure that your directory is specific enough that the 
+files generated will be easy to distinguish.
+
+&nbsp;&nbsp;&nbsp;&nbsp;__A template directory can be found in:__
+
+&nbsp;&nbsp;&nbsp;&nbsp;/export/zimmerman/ipendlet/GSM_Files/SSM_template	
+
+Please note that the SE-GSM executable (gfstringq.exe) in this directory might not be the most updated version. 
+Check the directory update date by using the ls –la command. The only file that absolutely needs to be updated is 
+the gfstringq.exe file.
+
+Copy the directory to where you would like to run the job and create your queue submission script through the 
+following command:
+
+$ ./qmakeg
+
+This should generate a qsub file in the scratch directory named go_gsm_dft.qsh. We will come back to this 
+file shortly.
+
+Take your input files and put them together through the “cat” command:
+
+$ cat test1.xyz >> scratch/initial0001.xyz 
+
+Or by using a text editor such as vim.  Additional input files are named sequentially: initial0002.xyz, 
+initial0003.xyz … so on. Note that each "initial" file will only have one set of xyz coordinates since
+the SE-GSM only requires the reactant and search coordinates, not both reactant and product. The test1.xyz 
+file is a stand-in for your starting molecule file.
+
+Look for the paragraph in the previous section titled “Setting up the GSM” to correctly set up the “qstart” 
+file, which indicates the correct charge/multiplicity for the given geometry as well as the desired level of 
+theory used for the optimization of the nodes of the string. 
+
+From here follow the instructions above outlining the use of the qsub file. All of the default settings 
+should be fine as long as the directories are copied. For more advanced functionality and debugging please 
+consult the advanced section below.
+
+##Managing QSub Files for DE-GSM/SE-GSM
+
+Add the job(s) to the qsub file:
+
+[[images/molgsmFig3.png]]
+
+[[images/molgsmFig4.png]]
+
+
 
 
