@@ -1,5 +1,6 @@
 # Welcome to the molecular GSM wiki!
 
+((This page doesn't contain any information on how to analyze the resulting output. Should be included))
 1. Overview
 1. Installation
 1. Geometry optimization
