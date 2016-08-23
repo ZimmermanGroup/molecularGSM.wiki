@@ -10,6 +10,7 @@
 
 # Overview
 This package provides the source code for installation of molecular GSM.
+((this should explain what each entry in TOC is all about))
 
 # Installation
 ((add NOTES file info here))
