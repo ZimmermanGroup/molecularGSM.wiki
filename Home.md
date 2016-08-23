@@ -12,7 +12,7 @@
 This package provides the source code for installation of molecular GSM.
 
 # Installation
-
+((add NOTES file info here))
 
 #Geometry optimization
 The geometry optimization for molecules in gas phase is divided into 4 steps. The procedure is explained using the acetic acid example.
