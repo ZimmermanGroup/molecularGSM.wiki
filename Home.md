@@ -166,7 +166,7 @@ You can then run the getOptEnergy and makeXYZ executables to obtain the energy o
 
 As this is most likely the first time you have used the growing string methods, we would encourage you to spend 
 a moment to learn how the software operates. Please see the most recent literature papers detailing the functionality 
-of the GSM software. As these are fairly technical, please also discuss the program with labmates  We have included 
+of the GSM software ((Zimmerman JCTC... FILL THIS IN)). As these are fairly technical, please also discuss the program with labmates.  We have included 
 a very general overview of the method here.
 
 The growing string method is a coordinate driving transition state search algorithm developed for use in the 
