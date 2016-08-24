@@ -328,8 +328,60 @@ Add the job(s) to the qsub file:
 
 [[images/molgsmFig3.png]]
 
+All other lines of the file (starting directories) should update automatically to the correct settings or should not be changed.
+
+After this is complete you are able to submit your job!
+
+Consult the “analyzing your output” section for information about GSM output.
+
+##Analyzing Output
+
+The key to success in analyzing the output of DE-GSM/SE-GSM jobs is using the tools provided in the copied directory 
+(or independent tools developed for personal purposes). However, for starters let’s look at the following:
+
+$ ./status
+requires the file “status” in the operating directory
+
+$ cat stringfile.xyz00??
+where stringfile.xyz00?? is the output file from the GSM/SSM
+
+An example output from "./status" created from a random directory is as follows:
+
 [[images/molgsmFig4.png]]
 
+We have done our best to explain the meaning of the following outputs, but this list is incomplete. For future users,
+ please fill in any remaining points on this output analysis that we may have missed/mistaken.
 
+Opt_iter: 59  		Displays the number of iterations that the GSM/SSM ran to complete
+Totalgrad: 0.073 	Gradient at the transition state
+Gradrms: 0.007		Gradient root mean square for all nodes
+Tgrads: 1015			total gradients performed to complete the GSM/SSM
+ol(0): 0.91				overlap of the transition state with the highest energy node (should be close to 1)
 
+I am not sure why there are two lines of output text from the status program. This could be residual from previous 
+code. Potentially updating the script could be useful.
 
+opt_iters over: 	
+totalgrad: 	See above
+gradrms:	See above
+tgrads: 	See above
+
+Important information is in the next chunk! This is where all the goodies are. The previous information is 
+only useful for helping to debug or understand the TS run. For almost all purposes (especially when one 
+is just starting with the software) the only needed information is below:
+
+E: 2.7				Transition state energy in kcal/mol. 
+In this case the TS is 2.7 kcal/mol
+
+Erxn: -40.7		ΔH of the rxn in question. It is vital to check the product structure for SSM runs 
+prior to reporting this energy!  
+
+Nmax: 4 			Maximum energy node in the string
+TSnode: 4			Node optimized for TS. Usually, assuming the string grows correctly and there are no issues 
+with  multiple elementary steps in the string (happens frequently in GSM, much less likely in SSM).
+
+-XTS-					Well converged TS
+-TS-					Moderately converged TS, could be better and might need more refinement
+-multistep-		Multi elementary step process between starting and ending structure (GSM)
+-FL- 					The reaction proceeds uphill or downhill in energy with no transition state between
+reactants and products
