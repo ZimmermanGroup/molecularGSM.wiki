@@ -385,3 +385,88 @@ with  multiple elementary steps in the string (happens frequently in GSM, much l
 -multistep-		Multi elementary step process between starting and ending structure (GSM)
 -FL- 					The reaction proceeds uphill or downhill in energy with no transition state between
 reactants and products
+
+##Advanced Options
+In addition to the settings listed above there are a number of control factors which can be operated by 
+advanced users. Please do not mess with these settings unless you have experience with the method, or 
+have been specifically told to make a change. These settings can be found in “inpfileq”. The default 
+settings for GSM are shown below:
+
+
+The following is a list of what these commands mean and a detailed explanation of what modifications 
+to these settings “should” do. As this program has yet to be robustly tested on numerous structures 
+there is the possibility for job failure if used improperly. Proceed at your own risk. Lastly, if 
+something in the following list is found to be incorrect or incomplete, please contact the website 
+admin to update.
+
+SM_TYPE:				Toggles between GSM, SSM and FSM (Frozen string method: don’t use it unless told to): 
+use the indicated 3 letter combinations to utilize each of the chosen features
+
+MAX_OPT_ITERS: 	Maximum iterations for each step of the GSM.
+
+STEP_OPT_ITERS: Maximum optimizing iterations for each step of the SSM. If starting structure is not 
+properly optimized jobs can fail if the max opt set by this variable is exceeded!
+
+CONV_TOL: 			Controls the optimization threshold for nodes. Lower variables forces nodes to be 
+optimized to a higher threshold, but can improve TS finding in difficult systems. Lower tolerances 
+increase run time, but can improve performance if default settings fail to find the desired reaction 
+path. (Especially useful for SSM in tricky/convoluted cases)
+
+ADD_NODE_TOL: 	Tolerance variable for additional of next node in GSM. Higher numbers will afford 
+fast growth, but decrease accuracy of reaction path identification. 
+
+SCALING: 				For opt steps. (To the best of my knowledge this feature controls how the step size 
+is adjusted based on the topography of the previous optimization step. If the scaling is increased, 
+the next step size will be the product of the DQMAX setting and the scaling variable. For more rapid 
+adjustment based on the topography of the reaction path, increase this variable. For less automatic 
+adjustment of the step size, decrease this variable.) For the most part, the default setting is fine.
+
+SSM_DQMAX: 			Changes step size in the SSM. For the most part this setting does not need to be 
+changed. However, when using the SSM the step size can influence the sensitivity of TS finding.
+ Increasing this variable will decrease the sensitivity to transition states, while decreasing 
+leads to longer times for convergence, but can be helpful if previous iterations have overshot 
+the desired TS.
+
+GROWTH_DIRECTION: GSM specific toggle which enables user control of growth direction. Typically 
+the default (0) is preferred. However, this is a good toggle for debugging more difficult cases. 
+For new users think of the location of the TS; if the TS favors the product then growth from the 
+product with low tolerance convergence could provide better TS identification. Other combinations 
+are also possible.
+
+INT_THRESH: 	Detection threshold for intermediate during GSM and SSM growth
+
+INITIAL_OPT: 	Starting structure optimization performed on the first structure of the input file.
+
+FINAL_OPT: 	Max number of optimization steps performed on the last node of an SSM run.
+
+TS_FINAL_TYPE: 	Determines whether rotations are considered causation for termination of the GSM or SSM run.  Typically we are searching for a change in bond connectivity so this value is set to 1 for delta bond.
+
+NNODES: 	Max number of nodes used for SSM and GSM.  Set this number high (30) for SSM as the convergence criterion typically result in less nodes needed and too small a number for this setting will result in job failure.  For GSM the typical is an odd number ranging from 9-15 with higher values being used for more robust TS finding and lower for simpler systems.
+
+##Troubleshooting and FAQS
+As with most group managed software, the best resources are those that are created together. For 
+everyone’s benefit, if you find or experience an error that is not listed below, please add it 
+to the list!
+Q: How do I check the progress of specific runs of the growing string?
+A: Check the corresponding paragsm file.
+
+Q: SCF fails (massively, meaning it seems that most of the runs are not making progress at a 
+reasonable pace or they are iterating back and forth)
+A: Check cores - most likely need to lower the total number
+
+Q: If all files fail and no error is returned
+A: Check number of cores, most likely lower. This is an uncommon case, usually the error file is 
+somewhere. However, if all else fails this sometimes works and is a good final strategy before 
+seeking additional help on a job.
+
+Q: Get back error: error opening gradient file (on gsm run)
+A: Double check job to make sure molecule makes sense. This means that there are no missing hydrogens or 
+obvious problems with bonding. If this is not the problem, make sure to check the qstart, inpfileq and 
+molecule structure to make sure that charges and spin are in agreement between the files.
+
+
+ZStruct/GSM interconnectivity errors:
+Q: Mopac deleted "significantly different" structures during a search for reasonable isomers, which resulted 
+in only one (possibly only a few) isomers being generated.
+A: Mopac geometry optimizations should be turned off in constants.h: NOMOOPT=1 One would have leave mopac 
+optimizations for manual zstruct and non-transition metal complexes.
