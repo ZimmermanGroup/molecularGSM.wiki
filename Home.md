@@ -3,13 +3,25 @@
 1. Overview
 1. Installation
 1. Geometry optimization
+    + Structure Generation
+    + Setting Up Your Input Files
+    + Setting up the submit script and submitting jobs to the queue
+    + Viewing your output file
 1. Running a growing string calculation
+    + General overview of the DE-GSM and SE-GSM
+    + Getting started
+    + Double-ended Growing String Method (DE-GSM)
+    + Single-ended Growing String Method (SE-GSM)
+    + Managing QSub Files for DE-GSM/SE-GSM
+    + Analyzing Output
+    + Advanced Options
 1. Troubleshooting and FAQS
 1. References
 
 # Overview
-This package provides the source code for installation of molecular GSM.
-((this should explain what each entry in TOC is all about))
+The Growing String Method (GSM) is a reaction path (RP) and transition state (TS) finding method that develops a RP by iteratively adding new nodes and optimizing them until a complete RP with a TS and a stable intermediate on each side of the string are present. The string is represented by a discretized set of structures along the RP connecting the reactant and product geometries and its formation can be initiated from a single initial geometry or a pair of initial and final structures. By incremental addition of new nodes, GSM rapidly leads to a reasonably well converged RP since it avoids placing nodes at high-energy regions of the potential energy surface. GSM has been shown to outperform competing chain-of-states methods that generate and place all the nodes at once because it avoids optimization of high-energy structures in the middle of the RP.
+
+This method operates through three overall phases: growth, optimization, and exact TS search. The growth phase builds the string representing the RP by sequential node addition and optimization until a reasonably converged path is formed. When the string formation is complete, the optimization phase refines the RP, which also creates a guess-geometry for the exact TS search phase. At the last phase, a saddle point search follows the Hessian eigenvector of the TS node that most closely resembles the reaction path, resulting in a reliable TS optimization. In this phase, the non-TS nodes of the RP continue to be optimized, resulting in a simultaneous formation of the exact TS and minimum energy RP.
 
 # Installation
 To compile:
@@ -254,7 +266,7 @@ in this tutorial, please feel free to contact another senior member of the group
 
 __Coming together is a beginning; keeping together is progress; working together is success. –Henry Ford__
 
-###Doulbe-ended Growing String Method (DE-GSM)
+###Double-ended Growing String Method (DE-GSM)
 
 ####Important notes moving forward:
 
@@ -508,4 +520,11 @@ Q: Mopac deleted "significantly different" structures during a search for reason
 in only one (possibly only a few) isomers being generated.
 A: Mopac geometry optimizations should be turned off in constants.h: NOMOOPT=1 One would have leave mopac 
 optimizations for manual zstruct and non-transition metal complexes.
+
 #References
+
+1. P. M. Zimmerman, “Growing string method with interpolation and optimization in internal coordinates: Method and examples,” Journal of Chemical Physics, 138, 184102 (2013).
+
+2. P. M. Zimmerman, “Reliable Transition State Searches Integrated with the Growing String Method,” Journal of Chemical Theory and Computation, 9, 3043-3050 (2013).
+
+3. P. M. Zimmerman, “Single-Ended Transition State Finding with the Growing String Method,” Journal of Computational Chemistry, 36, 601-611 (2015).
