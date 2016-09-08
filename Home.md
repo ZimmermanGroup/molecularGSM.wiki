@@ -408,8 +408,7 @@ Tgrads: 1015			total gradients performed to complete the GSM/SSM
 ol(0): 0.91				overlap of the transition state with the (n+1)th Hessian vector. The number in parantheses should 
 									be either 0/1 while the overlap (0.91) should be close to (1.00)
 
-I am not sure why there are two lines of output text from the status program. This could be residual from previous 
-code. Potentially updating the script could be useful.
+Status by default prints out the last two opt_iter lines from the output file.
 
 opt_iters over: 	
 totalgrad: 	See above
