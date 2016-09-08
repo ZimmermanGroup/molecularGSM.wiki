@@ -38,6 +38,7 @@ To run gfstringq.exe:
 
 
 Analysis:
+
 1. stringfile.xyzXXXX contains the reaction path and TS
  --variants on this file w/"g" at the end are growth phase strings
  --"fr" at the end is a partial Hessian analysis, showing the first 3 vibrational modes
@@ -47,6 +48,7 @@ Analysis:
 
 
 Examples in example/ directory:
+
 0007: This is a Diels-Alder reaction. initial0007.xyz contains input for SE-GSM (SSM) or DE-GSM (GSM)
 0076: H2 addition to SiH2. initial0076.xyz contains SSM and GSM input.
 
@@ -479,7 +481,7 @@ TS_FINAL_TYPE: 	Determines whether rotations are considered causation for termin
 
 NNODES: 	Max number of nodes used for SSM and GSM.  Set this number high (30) for SSM as the convergence criterion typically result in less nodes needed and too small a number for this setting will result in job failure.  For GSM the typical is an odd number ranging from 9-15 with higher values being used for more robust TS finding and lower for simpler systems.
 
-##Troubleshooting and FAQS
+#Troubleshooting and FAQS
 As with most group managed software, the best resources are those that are created together. For 
 everyone’s benefit, if you find or experience an error that is not listed below, please add it 
 to the list!
@@ -506,3 +508,4 @@ Q: Mopac deleted "significantly different" structures during a search for reason
 in only one (possibly only a few) isomers being generated.
 A: Mopac geometry optimizations should be turned off in constants.h: NOMOOPT=1 One would have leave mopac 
 optimizations for manual zstruct and non-transition metal complexes.
+#References
