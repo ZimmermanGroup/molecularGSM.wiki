@@ -9,9 +9,9 @@
     + [General overview of the DE-GSM and SE-GSM](#general-overview-of-the-de-gsm-and-se-gsm)
     + [Getting started](#getting-started)
     + [Double-ended Growing String Method (DE-GSM)](#double-ended-growing-string-method-de-gsm)
-    + [Single-ended Growing String Method (SE-GSM)]
-    + [Managing QSub Files for DE-GSM/SE-GSM]
-    + [Analyzing Output]
-    + [Advanced Options]
-1. [Troubleshooting and FAQS]
-1. [References]
+    + [Single-ended Growing String Method (SE-GSM)](#single-ended-growing-string-method-se-gsm)
+    + [Managing QSub Files for DE-GSM/SE-GSM](#managing-qsub-files-for-de-gsm-se-gsm)
+    + [Analyzing Output](#analyzing-output)
+    + [Advanced Options](#advanced-options)
+1. [Troubleshooting and FAQS](#troubleshooting-and-fags)
+1. [References](#references)
