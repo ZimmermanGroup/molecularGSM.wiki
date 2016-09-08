@@ -179,7 +179,7 @@ H     0.03663      1.51185     0.89846
 H    -0.05498    -1.88701     0.00000
 $end
 ```
-###Step 3: Setting up the submit script and submitting jobs to the queue
+### Step 3: Setting up the submit script and submitting jobs to the queue
 
 Once your input file is generated, you can run optimizations using QChem by submitting jobs to the queue through using the “[submitall.qsh](https://github.com/ZimmermanGroup/molecularGSM/blob/master/tutorial/geometryOptimization/submitall.qsh)” script as shown below:
 ```bash
@@ -205,7 +205,7 @@ qchem -np 2 $name $name.out
 * ```qchem -np 2 $name $name.out``` : Indicates the number of processors (np) QChem is using. np in this line needs to match ppn in ```#PBS –l``` line.
 For more information on submitting jobs to the queue see the “Workstation Setup” (TODO) tutorial.
 
-###Step 4: Viewing your output file
+### Step 4: Viewing your output file
 
 Once your optimization calculations finish, you then need to look at the output. Output files will have the .out extension. QChem will show a message at the end of the output file indicating successful optimization.
 You can then run the getOptEnergy and makeXYZ executables to obtain the energy of the structure in Hartrees and xyz file of the final optimized geometry, respectively. Once you have completed the geometry optimizations you can use it to search for reaction paths.
