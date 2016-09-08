@@ -1,7 +1,7 @@
 1. [Overview](#overview)
 1. [Installation](#installation)
 1. [Geometry optimization](#geometry-optimization)
-    + [Step 1: Structure Generation](#step-1:-structure-generation)
+    + [Step 1: Structure Generation](#step-1:\structure-generation)
     + [Setting Up Your Input Files](#setting-up-your-input-files)
     + Setting up the submit script and submitting jobs to the queue
     + Viewing your output file
