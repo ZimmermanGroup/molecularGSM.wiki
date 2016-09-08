@@ -527,3 +527,8 @@ optimizations for manual zstruct and non-transition metal complexes.
 2. P. M. Zimmerman, “Reliable Transition State Searches Integrated with the Growing String Method,” Journal of Chemical Theory and Computation, 9, 3043-3050 (2013).
 
 3. P. M. Zimmerman, “Single-Ended Transition State Finding with the Growing String Method,” Journal of Computational Chemistry, 36, 601-611 (2015).
+
+# External links
+
+[Basis set stack exchange](https://bse.pnl.gov/bse/portal)
+[QChem manual](http://hogwarts.usc.edu/~krylov/manual.pdf)
