@@ -356,7 +356,8 @@ Opt_iter: 59  		Displays the number of iterations that the GSM/SSM ran to comple
 Totalgrad: 0.073 	Gradient at the transition state
 Gradrms: 0.007		Gradient root mean square for all nodes
 Tgrads: 1015			total gradients performed to complete the GSM/SSM
-ol(0): 0.91				overlap of the transition state with the highest energy node (should be close to 1)
+ol(0): 0.91				overlap of the transition state with the (n+1)th Hessian vector. The number in parantheses should 
+									be either 0/1 while the overlap (0.91) should be close to (1.00)
 
 I am not sure why there are two lines of output text from the status program. This could be residual from previous 
 code. Potentially updating the script could be useful.
