@@ -3,10 +3,10 @@
 1. Overview
 1. Installation
 1. Geometry optimization
-    + Structure Generation
-    + Setting Up Your Input Files
-    + Setting up the submit script and submitting jobs to the queue
-    + Viewing your output file
+    + Step 1: Structure Generation
+    + Step 2: Setting Up Your Input Files
+    + Step 3: Setting up the submit script and submitting jobs to the queue
+    + Step 4: Viewing your output file
 1. Running a growing string calculation
     + General overview of the DE-GSM and SE-GSM
     + Getting started
