@@ -497,29 +497,21 @@ NNODES: 	Max number of nodes used for SSM and GSM.  Set this number high (30) fo
 As with most group managed software, the best resources are those that are created together. For 
 everyone’s benefit, if you find or experience an error that is not listed below, please add it 
 to the list!
+
 Q: How do I check the progress of specific runs of the growing string?
 A: Check the corresponding paragsm file.
 
-Q: SCF fails (massively, meaning it seems that most of the runs are not making progress at a 
-reasonable pace or they are iterating back and forth)
-A: Check cores - most likely need to lower the total number
+Q: SCF fails repeatedly.
+A: Check spin and multiplicity in qstart file. Check that Q-Chem module is loaded correctly. For smaller systems, Q-Chem can fail if you run on too many cores in parallel. Run on no more than 1 cpu per 100 basis functions.
 
 Q: If all files fail and no error is returned
-A: Check number of cores, most likely lower. This is an uncommon case, usually the error file is 
-somewhere. However, if all else fails this sometimes works and is a good final strategy before 
-seeking additional help on a job.
+A: Look at error files from queue system, rather than just GSM output.
 
-Q: Get back error: error opening gradient file (on gsm run)
+Q: Error says: error opening gradient file (on gsm run)
 A: Double check job to make sure molecule makes sense. This means that there are no missing hydrogens or 
 obvious problems with bonding. If this is not the problem, make sure to check the qstart, inpfileq and 
 molecule structure to make sure that charges and spin are in agreement between the files.
 
-
-ZStruct/GSM interconnectivity errors:
-Q: Mopac deleted "significantly different" structures during a search for reasonable isomers, which resulted 
-in only one (possibly only a few) isomers being generated.
-A: Mopac geometry optimizations should be turned off in constants.h: NOMOOPT=1 One would have leave mopac 
-optimizations for manual zstruct and non-transition metal complexes.
 
 #References
 
