@@ -5,9 +5,7 @@
 1. Geometry optimization
 1. Running a growing string calculation
 1. Troubleshooting and FAQS
-1. See also
 1. References
-1. External links
 
 # Overview
 This package provides the source code for installation of molecular GSM.
@@ -15,6 +13,7 @@ This package provides the source code for installation of molecular GSM.
 
 # Installation
 To compile:
+
 1. Set FC and LINKERFLAGS in Makefile
  --I have used Intel 12 and 13 compilers 
 2. type: make
@@ -23,6 +22,7 @@ To compile:
 
 
 To run gfstringq.exe:
+
 1. Setup grad.py by setting scratch directory to local scratch
  --default is $PBSTMPDIR
 2. Set XC and basis in grad.py
