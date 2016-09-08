@@ -1,8 +1,8 @@
-1. [Overview](# Overview)
+1. [Overview](#overview)
 1. [Installation](#installation)
-1. Geometry optimization
-    + Structure Generation
-    + Setting Up Your Input Files
+1. [Geometry optimization](#geometry-optimization)
+    + [Structure Generation](#structure-generation)
+    + [Setting Up Your Input Files](#setting-up-your-input-files)
     + Setting up the submit script and submitting jobs to the queue
     + Viewing your output file
 1. Running a growing string calculation
