@@ -17,6 +17,7 @@
     + Advanced Options
 1. Troubleshooting and FAQS
 1. References
+1. External links
 
 # Overview
 The Growing String Method (GSM) is a reaction path (RP) and transition state (TS) finding method that develops a RP by iteratively adding new nodes and optimizing them until a complete RP with a TS and a stable intermediate on each side of the string are present. The string is represented by a discretized set of structures along the RP connecting the reactant and product geometries and its formation can be initiated from a single initial geometry or a pair of initial and final structures. By incremental addition of new nodes, GSM rapidly leads to a reasonably well converged RP since it avoids placing nodes at high-energy regions of the potential energy surface. GSM has been shown to outperform competing chain-of-states methods that generate and place all the nodes at once because it avoids optimization of high-energy structures in the middle of the RP.
@@ -531,4 +532,5 @@ optimizations for manual zstruct and non-transition metal complexes.
 # External links
 
 [Basis set stack exchange](https://bse.pnl.gov/bse/portal)
+
 [QChem manual](http://hogwarts.usc.edu/~krylov/manual.pdf)
