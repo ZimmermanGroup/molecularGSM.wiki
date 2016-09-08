@@ -68,7 +68,7 @@ Examples in example/ directory:
 #Geometry optimization
 The geometry optimization for molecules in gas phase is divided into 4 steps. The procedure is explained using the acetic acid example.
 
-###Step 1: Structure Generation
+### Step 1: Structure Generation
 In order to run reaction path finding calculations, you first need to generate the input structure(s). To do this, you need a visualization software such as Avogadro. When using Avogadro (or any other type of visualization software):
 
 1. Draw your structure using the drawing tools
@@ -101,7 +101,7 @@ Both structures above are optimized; the bottom one is lower in energy though.
 
 The .xyz file you save holds the Cartesian coordinates that define the structure you generated. These coordinates will be used for DFT geometry optimizations using QChem.
 
-###Step 2: Setting Up Your Input Files
+### Step 2: Setting Up Your Input Files
 In order to run an optimization you need the following files (sample files can be found [here](https://github.com/ZimmermanGroup/molecularGSM/tree/master/tutorial/geometryOptimization)):
 
 1. Cartesian coordinates of the input structure (generated above)
@@ -436,7 +436,7 @@ with  multiple elementary steps in the string (happens frequently in GSM, much l
 -FL- 					The reaction proceeds uphill or downhill in energy with no transition state between
 reactants and products
 
-##Advanced Options
+## Advanced Options
 In addition to the settings listed above there are a number of control factors which can be operated by 
 advanced users. Please do not mess with these settings unless you have experience with the method, or 
 have been specifically told to make a change. These settings can be found in “inpfileq”. The default 
