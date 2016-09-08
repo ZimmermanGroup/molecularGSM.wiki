@@ -1,10 +1,10 @@
 # Welcome to the molecular GSM wiki!
 
-((This page doesn't contain any information on how to analyze the resulting output. Should be included))
 1. Overview
 1. Installation
 1. Geometry optimization
 1. Running a growing string calculation
+1. Troubleshooting and FAQS
 1. See also
 1. References
 1. External links
@@ -14,7 +14,41 @@ This package provides the source code for installation of molecular GSM.
 ((this should explain what each entry in TOC is all about))
 
 # Installation
-((add NOTES file info here))
+To compile:
+1. Set FC and LINKERFLAGS in Makefile
+ --I have used Intel 12 and 13 compilers 
+2. type: make
+3. copy gfstringq.exe to run directory
+4. copy nwchem.py to your ase/calculators/ directory
+
+
+To run gfstringq.exe:
+1. Setup grad.py by setting scratch directory to local scratch
+ --default is $PBSTMPDIR
+2. Set XC and basis in grad.py
+ --default B3LYP/6-31G**
+3. Check inpfileq for string method settings
+4. To run:
+ a. NWChem must be available at command line (e.g. source setnw)
+ b. export OMP_NUM_THREADS=1
+ c. to execute: ./gfstringq.exe jobnumber numberofcores > scratch/paragsmXXXX
+ d. initialXXXX.xyz and ISOMERSXXXX must be present in scratch
+5. example/qmakeg can create a queuing script in scratch/ called go_gsm_dft.qsh
+ --add "#PBS -t jobnumber1,jobnumber2,..." at the top of go_gsm_dft.qsh
+
+
+Analysis:
+1. stringfile.xyzXXXX contains the reaction path and TS
+ --variants on this file w/"g" at the end are growth phase strings
+ --"fr" at the end is a partial Hessian analysis, showing the first 3 vibrational modes
+ --comment lines are energies relative to first structure in kcal/mol
+2. paragsmXXXX contains the optimization output
+3. ./status shows the current state of the various runs
+
+
+Examples in example/ directory:
+0007: This is a Diels-Alder reaction. initial0007.xyz contains input for SE-GSM (SSM) or DE-GSM (GSM)
+0076: H2 addition to SiH2. initial0076.xyz contains SSM and GSM input.
 
 #Geometry optimization
 The geometry optimization for molecules in gas phase is divided into 4 steps. The procedure is explained using the acetic acid example.
