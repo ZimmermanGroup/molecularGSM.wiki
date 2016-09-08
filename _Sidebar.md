@@ -1,5 +1,5 @@
 1. [Overview](# Overview)
-1. Installation
+1. [Installation](#Installation)
 1. Geometry optimization
     + Structure Generation
     + Setting Up Your Input Files
