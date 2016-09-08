@@ -392,6 +392,7 @@ advanced users. Please do not mess with these settings unless you have experienc
 have been specifically told to make a change. These settings can be found in “inpfileq”. The default 
 settings for GSM are shown below:
 
+[[images/molgsmFig5.png]]
 
 The following is a list of what these commands mean and a detailed explanation of what modifications 
 to these settings “should” do. As this program has yet to be robustly tested on numerous structures 
