@@ -1,7 +1,6 @@
 # Welcome to the molecular GSM wiki!
 
-##Questions?
-Contact Cody Aldaz, email: craldaz@umich.edu
+##Questions? Contact Cody Aldaz, email: craldaz@umich.edu
 
 1. Overview
 1. Installation
