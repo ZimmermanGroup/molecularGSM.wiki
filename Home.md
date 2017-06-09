@@ -1,6 +1,6 @@
 # Welcome to the molecular GSM wiki!
 
-##Questions? Contact Cody Aldaz, email: craldaz@umich.edu
+## Questions? Contact Cody Aldaz, email: craldaz@umich.edu
 
 1. Overview
 1. Installation
@@ -70,7 +70,7 @@ Examples in example/ directory:
 0007: This is a Diels-Alder reaction. initial0007.xyz contains input for SE-GSM (SSM) or DE-GSM (GSM)
 0076: H2 addition to SiH2. initial0076.xyz contains SSM and GSM input.
 
-#Geometry optimization
+# Geometry optimization
 The geometry optimization for molecules in gas phase is divided into 4 steps. The procedure is explained using the acetic acid example.
 
 ### Step 1: Structure Generation
@@ -150,7 +150,7 @@ $end
 ```
 To generate your input file, copy this file to a new one with the designated name of your choice. Then edit your new file and fill in the appropriate levels of theory etc. for your calculation.
 
-###Example: Acetic Acid geometry optimization run using the following levels of theory
+### Example: Acetic Acid geometry optimization run using the following levels of theory
 B3LYP density functional, restricted DFT, LANL2DZ basis set, neutral molecule, spin multiplicity of 1.
 ```bash
 $rem
@@ -215,9 +215,9 @@ For more information on submitting jobs to the queue see the “Workstation Setu
 Once your optimization calculations finish, you then need to look at the output. Output files will have the .out extension. QChem will show a message at the end of the output file indicating successful optimization.
 You can then run the getOptEnergy and makeXYZ executables to obtain the energy of the structure in Hartrees and xyz file of the final optimized geometry, respectively. Once you have completed the geometry optimizations you can use it to search for reaction paths.
 
-#Running a growing string calculation
+# Running a growing string calculation
 
-###General overview of the DE-GSM and SE-GSM
+### General overview of the DE-GSM and SE-GSM
 
 As this is most likely the first time you have used the growing string methods, we would encourage you to spend 
 a moment to learn how the software operates. Please see the most recent literature papers detailing the functionality 
@@ -251,9 +251,9 @@ with the redundant optimization have been only marginal improvements of ~1 kcal 
 The next sections will outline specific user interaction with the software, how to setup the input file, and 
 common mistakes. Obviously if there are ever any questions a fellow lab member can be contacted for assistance.
 
-###Getting started
+### Getting started
 
-####Should I use double-ended GSM (DE-GSM) or single-ended GSM (SE-GSM)?
+#### Should I use double-ended GSM (DE-GSM) or single-ended GSM (SE-GSM)?
 
 In general, ask yourself the following questions before choosing a particular string method:
 * Do you know the end point (final product) of the string you are searching for?
@@ -271,9 +271,9 @@ in this tutorial, please feel free to contact another senior member of the group
 
 __Coming together is a beginning; keeping together is progress; working together is success. –Henry Ford__
 
-###Double-ended Growing String Method (DE-GSM)
+### Double-ended Growing String Method (DE-GSM)
 
-####Important notes moving forward:
+#### Important notes moving forward:
 
 In cases where one has elected to use the DE-GSM, you must be certain about the numbering of atoms in the XYZ file. 
 To elaborate, your input parameters (the two starting XYZ files containing the starting material and the product 
@@ -294,7 +294,7 @@ shortcut for rearranging XYZ files yet (maybe you can develop one [in C++ prefer
 it by hand. This can be quite tricky but is vital for the DE-GSM to function. If you are deterred by this 
 prospect, skip ahead to the SE-GSM section.
 
-####Setting up the DE-GSM
+#### Setting up the DE-GSM
 
 First copy a template directory containing the most recent version of the GSM along with the necessary 
 files into your home directory (or wherever you plan on running the DE-GSM). A number of files will be 
@@ -375,7 +375,7 @@ From here follow the instructions above outlining the use of the qsub file. All 
 should be fine as long as the directories are copied. For more advanced functionality and debugging please 
 consult the advanced section below.
 
-##Managing QSub Files for DE-GSM/SE-GSM
+## Managing QSub Files for DE-GSM/SE-GSM
 
 Add the job(s) to the qsub file:
 
@@ -387,7 +387,7 @@ After this is complete you are able to submit your job!
 
 Consult the “analyzing your output” section for information about GSM output.
 
-##Analyzing Output
+## Analyzing Output
 
 The key to success in analyzing the output of DE-GSM/SE-GSM jobs is using the tools provided in the copied directory 
 (or independent tools developed for personal purposes). However, for starters let’s look at the following:
