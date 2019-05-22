@@ -22,22 +22,19 @@
 1. External links
 
 # Overview
-The Growing String Method (GSM) is a reaction path (RP) and transition state (TS) finding method that develops a RP by iteratively adding new nodes (each node is a chemical structure along the RP) and optimizing them until a complete RP with a TS and a stable intermediate on each side of the string are present. The string is represented by a discretized set of structures along the RP connecting the reactant and product geometries and its formation can be initiated from a single initial geometry or a pair of initial and final structures. By incremental addition of new nodes, GSM rapidly leads to a reasonably well converged RP since it avoids placing nodes at high-energy regions of the potential energy surface. GSM has been shown to outperform competing chain-of-states methods that generate and place all the nodes at once because it avoids optimization of high-energy structures in the middle of the RP.
+The Growing String Method (GSM) is a reaction path (RP) and transition state (TS) finding method that develops a RP by iteratively adding new nodes (each node is a chemical structure along the RP) and optimizing them until a complete RP with a TS and a stable intermediate on each side of the string are present. The string is represented by a discretized set of structures along the RP connecting the reactant and product geometries (nodes) and its formation can be initiated from a single initial geometry (single ended-GSM) or a pair of initial and final structures (double ended-GSM). By incremental addition of new nodes, GSM rapidly leads to a reasonably well converged RP since it avoids placing nodes at high-energy regions of the potential energy surface. GSM has been shown to outperform competing chain-of-states methods that generate and place all the nodes at once because it avoids optimization of high-energy structures in the middle of the RP.
 
 This method operates through three overall phases: growth, optimization, and exact TS search. The growth phase builds the string representing the RP by sequential node addition and optimization until a reasonably converged path is formed. When the string formation is complete, the optimization phase refines the RP, which also creates a guess-geometry for the exact TS search phase. At the last phase, a saddle point search follows the Hessian eigenvector of the TS node that most closely resembles the reaction path, resulting in a reliable TS optimization. In this phase, the non-TS nodes of the RP continue to be optimized, resulting in a simultaneous formation of the exact TS and minimum energy RP.
 
-Sample tutorial files can be found under the tutorial folder: https://github.com/ZimmermanGroup/molecularGSM/tree/master/tutorial
+Example file for GSM calculation:  
+https://github.com/ZimmermanGroup/molecularGSM/tree/master/TEST  
+Examples of geometry optimization:  
+https://github.com/ZimmermanGroup/molecularGSM/tree/master/tutorial
 
 # Installation
 
-To compile:
-
-1. Set FC and LINKERFLAGS in Makefile
- --I have used Intel 12 and 13 compilers 
-2. type: make
-3. copy gfstringq.exe to run directory
-4. copy nwchem.py to your ase/calculators/ directory
-
+To compile:  
+Read the instructions on the README file here: https://github.com/ZimmermanGroup/molecularGSM
 
 To run gfstringq.exe:
 
