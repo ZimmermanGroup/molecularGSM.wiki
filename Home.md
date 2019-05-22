@@ -32,38 +32,8 @@ Examples of geometry optimization:
 https://github.com/ZimmermanGroup/molecularGSM/tree/master/tutorial
 
 # Installation
-
-To compile:  
+ 
 Read the instructions on the README file here: https://github.com/ZimmermanGroup/molecularGSM
-
-To run gfstringq.exe:
-
-1. Setup grad.py by setting scratch directory to local scratch
- --default is $PBSTMPDIR
-2. Set XC and basis in grad.py
- --default B3LYP/6-31G**
-3. Check inpfileq for string method settings
-4. To run:
-   * NWChem must be available at command line (e.g. source setnw)
-   * export OMP_NUM_THREADS=1
-   * to execute: ./gfstringq.exe jobNumber numberOfCores > scratch/paragsmXXXX``
-   * initialXXXX.xyz and ISOMERSXXXX (for SE-GSM) must be present in scratch
-
-5. qmakeg can create a queuing script in scratch/ called go_gsm_dft.qsh  
- --add "#PBS -t jobnumber1,jobnumber2,..." at the top of go_gsm_dft.qsh
-
-
-Analysis:
-
-1. stringfile.xyzXXXX contains the reaction path and TS . 
- --variants on this file w/"g" at the end are growth phase strings  
- --"fr" at the end is a partial Hessian analysis, showing the first 3 vibrational modes  
- --comment lines are energies relative to first structure in kcal/mol  
-2. paragsmXXXX contains the optimization output
-3. ./status shows the current state of the various runs. To use this command you need to be in the directory of running jobs and have the status script in that directory as well.
-
-
-Examples can be found in [TEST folder](https://github.com/ZimmermanGroup/molecularGSM/tree/master/TEST).
 
 # Geometry optimization
 The geometry optimization for molecules in gas phase is divided into 4 steps. The procedure is explained using the acetic acid example.
@@ -99,7 +69,7 @@ Both structures above are optimized; the bottom one is lower in energy though.
 
 **Save Structure in .xyz format**
 
-The .xyz file you save holds the Cartesian coordinates that define the structure you generated. These coordinates will be used for DFT geometry optimizations using QChem.
+The .xyz file you save holds the Cartesian coordinates that define the structure you generated. These coordinates will be used for DFT geometry optimizations using a quantum chemical package such as Q-Chem.
 
 ### Step 2: Setting Up Your Input Files
 In order to run an optimization you need the following files (sample files can be found [here](https://github.com/ZimmermanGroup/molecularGSM/tree/master/tutorial/geometryOptimization)):
@@ -118,7 +88,7 @@ In order to run an optimization you need the following files (sample files can b
     * Effective Core Potential (ECP) for heavy atoms
     * The charge of your structure
     * The spin multiplicity of your structure
-Once you have the above files and details about your calculations you can generate your input file. The file "[q001.template.inp](https://github.com/ZimmermanGroup/molecularGSM/blob/master/tutorial/geometryOptimization/q001.template.inp)" is a template file for optimization calculations.
+Once you have the above files and details about your calculations you can generate your input file. The file "[q001.template.inp](https://github.com/ZimmermanGroup/molecularGSM/blob/master/tutorial/geometryOptimization/q001.template.inp)" is a template file for optimization calculations. The Cartesian coordinates of the structure should be inserted on line 24 of this file.
 
 * Exclamation point (!) indicates that the line is commented out (QChem will not read the line).
 ```bash
@@ -181,7 +151,7 @@ $end
 ```
 ### Step 3: Setting up the submit script and submitting jobs to the queue
 
-Once your input file is generated, you can run optimizations using QChem by submitting jobs to the queue through using the “[submitall.qsh](https://github.com/ZimmermanGroup/molecularGSM/blob/master/tutorial/geometryOptimization/submitall.qsh)” script as shown below:
+Once your input file is generated, you can run optimizations using Q-Chem by submitting jobs to the queue using the “[submitall.qsh](https://github.com/ZimmermanGroup/molecularGSM/blob/master/tutorial/geometryOptimization/submitall.qsh)” script as shown below:
 ```bash
 #PBS -t 2
 #PBS -l nodes=1:ppn=2 -l pmem=2000MB -l walltime=24:00:00
@@ -189,7 +159,7 @@ Once your input file is generated, you can run optimizations using QChem by subm
 ID=`printf “%0*d\n” 3 ${PBS_ARRAYID}`
 #i=$PBS_ARRAYID
 
-source /export/zimmerman/paulzim/qchem/qchemjan42013c/paul.set.local
+module load qchem
 
 cd $PBS_O_WORKDIR
 
@@ -200,10 +170,10 @@ qchem -np 2 $name $name.out
 
 * ```#PBS –t``` : Indicates the jobs you want to run. It refers to the input file number (q002.methane.inp). You can specify a range or series of files. (ex. “#PBS –t 2-10” or “#PBS –t 2,5,7”)
 * ```ID=`printf “%0*d\n” 3 ${PBS_ARRAYID}` ``` : Indicates the ID of the file by looking at the 3 digits indicated at in the input file.
-* ```source /export/zimmerman/paulzim/qchem/qchemjan42013c/paul.set.local``` : Sources QChem. Make sure to use the correct path based on the queue you are submitting your jobs to (zimmerman vs. guest, …)
+* ```module load qchem``` : Loads Q-Chem.
 * ```name=`ls q$ID*.inp` ``` : Sets the file name
 * ```qchem -np 2 $name $name.out``` : Indicates the number of processors (np) QChem is using. np in this line needs to match ppn in ```#PBS –l``` line.
-For more information on submitting jobs to the queue see the “Workstation Setup” (TODO) tutorial.
+For more information on submitting jobs to the queue see “Workstation Setup” tutorial.
 
 ### Step 4: Viewing your output file
 
@@ -215,31 +185,15 @@ You can then run the getOptEnergy and makeXYZ executables to obtain the energy o
 ### General overview of the DE-GSM and SE-GSM
 
 As this is most likely the first time you have used the growing string methods, we would encourage you to spend 
-a moment to learn how the software operates. Please see the most recent literature papers detailing the functionality 
-of the GSM software (P. M. Zimmerman, “Reliable Transition State Searches Integrated with the Growing String Method,” Journal of Chemical Theory and Computation, 9, 3043-3050 (2013)). We have included a very general overview of the method here.
-
-The growing string method is a coordinate driving transition state search algorithm developed for use in the 
-Zimmerman group. It is a state-of-the-art transition state (TS) finding method that should operate without much user interaction. Depending on the method the user input varies: for the single ended method the starting structure and bonding changes are required, for the double ended method the start and end structure are required (no specific bonding changes need to be input by the user).
-
-The method takes the input information and generates a string of “nodes”. These nodes represent various geometric 
+a moment to learn how the software operates. We have included a very general overview of the method here. Depending on the method, the user input varies: for the single ended growing string method (SE-GSM) the starting structure and bonding changes (driving coordinates) are required, for the double ended growing string method (DE-GSM) the start and end structure are required (no bonding changes need to be input by the user). The method takes the input information and generates a string of “nodes”. These nodes represent various geometric 
 conformations along the reaction tangent (the path that the reaction is taking) (__Figure 1__).
 
 [[images/molgsmFig1.png]]
 
-__Figure 1__. The left picture shows the addition of nodes on the string connecting the starting and end structures (nodes 1 and 7) of an example DE-GSM run. As more nodes are added and subsequently optimized, the string begins to converge toward the transition state. Note how the nodes in the energy diagram on the right increase in energy as they get closer 
-to the transition state. This is considered a good profile for evaluation of a single elementary step. In the 
-final portions of a growing string run, the software takes the highest energy node and optimizes the structure 
-along the reaction path toward the transition state.
+__Figure 1__. The left picture shows the addition of nodes on the string connecting the starting and end structures (nodes 1 and 7) of an example DE-GSM run. As more nodes are added and subsequently optimized, the string begins to converge toward the transition state. Note how the nodes in the energy diagram on the right increase in energy as they get closer to the transition state. This is considered a good profile for evaluation of a single elementary step. In the final portions of a growing string run, the software takes the highest energy node and optimizes the structure along the reaction path toward the transition state.
 
-As the string is evaluated all of the nodes are optimized repeatedly until the convergence threshold (in inpfileq) 
-is met. At this point the software will evaluate the “exact transition state”. If successful the run will complete 
-and return the output to the user. No further optimization of the transition state is needed; however, some groups 
-who use this software utilize more traditional methods to obtain a more exact transition state. Typical results 
-with the redundant optimization have been only marginal improvements of ~1 kcal mol<sup>-1</sup> 
-(don’t cite this, it is an estimate).
-
-The next sections will outline specific user interaction with the software, how to setup the input file, and 
-common mistakes. Obviously if there are ever any questions a fellow lab member can be contacted for assistance.
+As the string is evaluated, all of the nodes are optimized repeatedly until the convergence threshold (in inpfileq) is met. At this point the software will evaluate the “exact transition state”. No further optimization of the transition state is needed. The next sections will outline specific user interaction with the software, how to setup the input file, and 
+common mistakes.
 
 ### Getting started
 
@@ -251,79 +205,43 @@ In general, ask yourself the following questions before choosing a particular st
 * Are the coordinates of the reaction (the bonds/angles/torsions) difficult to define?
 * Are you searching for a single product with a known final conformation?
 
-If you answered yes to any of these questions, then the best bet is probably the double ended growing string method. 
-For all other cases we would advise attempting the single ended method first. While the success rate (finding the 
-final product and transition state) is a bit less reliable for the single ended method, the results tend to be 
-obtained faster and with less input from the user. 
-
-Finally, I will end this introduction by saying that if you have any questions about any of the information found 
-in this tutorial, please feel free to contact another senior member of the group for a more detailed explanation.
-
-__Coming together is a beginning; keeping together is progress; working together is success. –Henry Ford__
+If you answered yes to any of these questions, then the best bet is probably DE-GSM. For all other cases we would advise attempting the SE-GSM first.
 
 ### Double-ended Growing String Method (DE-GSM)
 
 #### Important notes moving forward:
 
-In cases where one has elected to use the DE-GSM, you must be certain about the numbering of atoms in the XYZ file. 
-To elaborate, your input parameters (the two starting XYZ files containing the starting material and the product 
-of the transformation) need to have the atoms arranged in the same order. If this is not done correctly, the DE-GSM 
-will not locate the transition state you are looking for.
-
-[[images/molgsmFig2.png]]
+In cases where one has elected to use DE-GSM, you must be certain about the numbering of atoms in the XYZ file. To elaborate, your input parameters (the two starting XYZ files containing the starting material and the product 
+of the transformation) need to have the atoms arranged in the same order. If this is not done correctly, the DE-GSM will not locate the transition state you are looking for.
 
 Obtaining pairs of reactant/product geometries with the correct (matching) atomic arrangement can be achieved 
-in Avogadro and other molecular editors. One can achieve this in Avogadro by adding/removing bonds from the 
-starting structure that correspond to the product/intermediate structure. It is important to avoid 
-adding/deleting atoms as this reorders the atoms within the XYZ file. Lastly, using the force field 
-optimization option in Avogadro should give you an approximate geometry for the product 
-(with the correct order of atoms in the XYZ file) that can be optimized in QChem.
+in Avogadro and other molecular editors. One can achieve this in Avogadro by adding/removing bonds from the starting structure that correspond to the product/intermediate structure. It is important to avoid adding/deleting atoms as this reorders the atoms within the XYZ file. Lastly, using the force field optimization option in Avogadro should give you an approximate geometry for the product (with the correct order of atoms in the XYZ file) that can be optimized in Q-Chem. A text editor where you can change the order of lines could also be used for this purpose.
 
-Continue reading once you are certain that you have obtained the correct starting structures. There is no 
-shortcut for rearranging XYZ files yet (maybe you can develop one [in C++ preferably]!), for now just do 
-it by hand. This can be quite tricky but is vital for the DE-GSM to function. If you are deterred by this 
-prospect, skip ahead to the SE-GSM section.
+### Double-ended Growing String Method (DE-GSM)
 
-#### Setting up the DE-GSM
+First obtain the most recent version of the GSM along with the necessary files and copy them to a new directory. A number of files will be created along with the final stringfile, make sure that your directory is specific enough that the files generated will be easy to distinguish. Example files could be found [here](https://github.com/ZimmermanGroup/molecularGSM/tree/master/TEST).
 
-First copy a template directory containing the most recent version of the GSM along with the necessary 
-files into your home directory (or wherever you plan on running the DE-GSM). A number of files will be 
-created along with the final stringfile, make sure that your directory is specific enough that the 
-files generated will be easy to distinguish.
-
-&nbsp;&nbsp;&nbsp;&nbsp;__A template directory can be found in:__
-
-&nbsp;&nbsp;&nbsp;&nbsp;/export/zimmerman/ipendlet/GSM_Files/GSM_template
-
-Please note that the DE-GSM in this directory might not be the most updated version. Check the directory update date 
-by using the ls –la command. The only file that absolutely needs to be updated is the gfstringq.exe file, but 
-you may also need a recent version of “inpfileq” to use new functionalities added to the growing string. 
-
-Copy the directory to where you would like to run the job and create your queue submission script through the 
+Copy the files to where you would like to run the job and create your queue submission script through the 
 following command:
 
 	$ ./qmakeg
 
 This should generate a qsub file in the scratch directory named go_gsm_dft.qsh. We will come back to this file 
-shortly. Also, one can change the qmakeg file to produce the disired qsub file in the scratch directory.
+shortly. Also, one can change the qmakeg file to produce the desired qsub file in the scratch directory.
 
 Take your optimized reactant and product files and put them together through the “cat” command:
 
 	$ cat test1.xyz test2.xyz >> scratch/initial0001.xyz 
 
 Or by using a text editor such as vim. Additional input files are named sequentially: initial0002.xyz, 
-initial0003.xyz … etc. The test1.xyz file is a stand-in for your starting molecule file.
+initial0003.xyz … etc.
 
-Because DE-GSM invokes QChem for the optimization of nodes along the string that represents the reaction path, it 
-is important to indicate the correct charge and multiplicity for the structures provided in the 
-“initial####.xyz” files as well as the level of theory (functional/basis set). The template directory provided 
-contains a file called “qstart” where you can input the charge, multiplicity, and level of theory. This file 
-uses the same format as QChem, so you should know where to input the charge, multiplicity, density functional, 
-and basis set.
-
-From here follow the instructions above outlining the use of the qsub file. All of the default settings should 
-be fine as long as the directories are copied. For more advanced functionality and debugging please consult 
-the advanced section below.
+It is important to indicate the correct charge and multiplicity for the structures provided in the “initial####.xyz” files as well as the level of theory (functional/basis set) in the input file. The template files provided contains a file called “qstart” where you can input the charge, multiplicity, and level of theory. This file uses the same format as Q-Chem (or your energy calculator), so you should know where to input the charge, multiplicity, density functional, and basis set. To submit the job, use:
+`$ qsub go_gsm_dft.qsh`
+or   
+`$ sbatch go_gsm_dft.qsh`
+or in command line:  
+`./gfstringq.exe jobNumber numberOfCores > scratch/paragsmXXXX`
 
 ### Single-ended Growing String Method (SE-GSM)
 
