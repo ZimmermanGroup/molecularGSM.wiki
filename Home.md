@@ -329,16 +329,16 @@ The following is a list of what these commands mean and a detailed explanation o
 
 # Troubleshooting and FAQS
 
-Q: How do I check the progress of specific runs of the growing string?
+Q: How do I check the progress of specific runs of the growing string?  
 A: Check the corresponding paragsm file.
 
-Q: SCF fails repeatedly.
+Q: SCF fails repeatedly.  
 A: Check spin and multiplicity in qstart file. Check that Q-Chem module is loaded correctly. For smaller systems, Q-Chem can fail if you run on too many cores in parallel. Run on no more than 1 cpu per 100 basis functions.
 
-Q: If all files fail and no error is returned
+Q: If all files fail and no error is returned  
 A: Look at error files from queue system, rather than just GSM output.
 
-Q: Error says: error opening gradient file (on gsm run)
+Q: Error says: error opening gradient file (on gsm run)  
 A: Double check job to make sure molecule makes sense. This means that there are no missing hydrogens or 
 obvious problems with bonding. If this is not the problem, make sure to check the qstart, inpfileq and 
 molecule structure to make sure that charges and spin are in agreement between the files.
