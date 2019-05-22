@@ -182,6 +182,8 @@ You can then run the getOptEnergy and makeXYZ executables to obtain the energy o
 
 # Running a growing string calculation
 
+_**Take a look at "Items of Note and Advanced Options" section before setting up a GSM calculation!**_
+
 ### General overview of the DE-GSM and SE-GSM
 
 As this is most likely the first time you have used the growing string methods, we would encourage you to spend 
@@ -284,8 +286,11 @@ Consult the “analyzing your output” section for information about GSM output
 The key to success in analyzing the output of DE-GSM/SE-GSM jobs is using the tools provided in the copied directory 
 (or independent tools developed for personal purposes). However, for starters let’s look at the following:
 
-$ ./status
+`$ ./status`
 requires the file “status” in the operating directory
+
+`$ molden stringfile.xyz#### where stringfile.xyz### is the output file from the GSM/SSM`  
+This is used to visualize the RP. Any other visualization software could be used instead of molden.
 
 An example output from "./status" created from a random directory is as follows. Status by default prints out the last two opt_iter lines from the output file.
 
@@ -301,24 +306,24 @@ An example output from "./status" created from a random directory is as follows.
 * nmax: 4 		Number of maximum energy node in the string. Zero indexed.
 * TSnode: 4		Number of node optimized for TS. Usually, assuming the string grows correctly and there are no issues with multiple elementary steps in the string.
 * -XTS-			Well converged TS.
-* -TS-			Moderately converged TS, could be better and might need more refinement.
+* -TS-			....
 * -multistep-		Multi elementary step process between starting and ending structure (GSM).
 * -FL- 			The reaction proceeds uphill or downhill in energy with no transition state between
 reactants and products.
 
-## Advanced Options
+## Items of Note and Advanced Options
 In addition to the settings listed above there are a number of control factors which can be operated by advanced users. Please do not modify these settings unless you have experience with the method, or have been specifically told to make a change. These settings can be found in “inpfileq”. The default settings for GSM are shown below:
 
 [[images/molgsmFig5.png]]
 
-The following is a list of what these commands mean and a detailed explanation of what modifications to these settings “should” do. Lastly, if something in the following list is found to be incorrect or incomplete, please contact the website admin to update.
+The following is a list of what these commands mean and a detailed explanation of what modifications to these settings “should” do. If something in the following list is found to be incorrect or incomplete, please contact the website admin to update.
 
-**SM_TYPE**: Toggles between GSM, SSM and FSM. Use the indicated 3 letter combinations to utilize each of the chosen features.  
+**SM_TYPE**: Toggles between GSM and SSM. Use the indicated 3 letter combinations to utilize each of the chosen features.  
 **MAX_OPT_ITERS**: Maximum iterations for each step of the GSM.  
 **STEP_OPT_ITERS**: Maximum optimizing iterations for each step of the SSM. If starting structure is not properly optimized jobs can fail if the max opt set by this variable is exceeded!  
 **CONV_TOL**: Controls the optimization threshold for nodes. Smaller threshold increases the run time, but can improve TS finding in difficult systems.  
 **ADD_NODE_TOL**: Tolerance variable for the addition of next node in GSM. Higher numbers will afford fast growth, but decrease accuracy of reaction path identification.  
-**SCALING**: For opt steps. This feature controls how the step size is adjusted based on the topography of the previous optimization step. If the scaling is increased, the next step size will be the product of the DQMAX setting and the scaling variable. For more rapid adjustment based on the topography of the reaction path, increase this variable. For less automatic adjustment of the step size, decrease this variable. For the most part, the default setting is fine.  
+**SCALING**: For opt steps. This feature controls how the step size is adjusted based on the topography of the previous optimization step. Since the step size is the product of dqmax and the scaling variable, increasing this variable will increase the step size. For more rapid adjustment based on the topography of the reaction path, increase this variable. For less automatic adjustment of the step size, decrease this variable. For the most part, the default setting is fine.  
 **SSM_DQMAX**: Controls the spacing between the nodes in SSM. In cases where the RP struggles to converge or the optimization of RP fails, decreasing this value might help.  
 **GROWTH_DIRECTION**: GSM specific toggle which enables user control of growth direction. Typically the default (0) is preferred. However, this is a good toggle for debugging more difficult cases. For new users think of the location of the TS; if the TS favors the product then growth from the product with low tolerance convergence could provide better TS identification.  
 **INT_THRESH**: Detection threshold for intermediate during string growth. GSM will not consider structures that have a energy below this threshold as a TS along the RP.  
