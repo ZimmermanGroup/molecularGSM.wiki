@@ -22,7 +22,7 @@
 1. External links
 
 # Overview
-The Growing String Method (GSM) is a reaction path (RP) and transition state (TS) finding method that develops a RP by iteratively adding new nodes and optimizing them until a complete RP with a TS and a stable intermediate on each side of the string are present. The string is represented by a discretized set of structures along the RP connecting the reactant and product geometries and its formation can be initiated from a single initial geometry or a pair of initial and final structures. By incremental addition of new nodes, GSM rapidly leads to a reasonably well converged RP since it avoids placing nodes at high-energy regions of the potential energy surface. GSM has been shown to outperform competing chain-of-states methods that generate and place all the nodes at once because it avoids optimization of high-energy structures in the middle of the RP.
+The Growing String Method (GSM) is a reaction path (RP) and transition state (TS) finding method that develops a RP by iteratively adding new nodes (each node is a chemical structure along the RP) and optimizing them until a complete RP with a TS and a stable intermediate on each side of the string are present. The string is represented by a discretized set of structures along the RP connecting the reactant and product geometries and its formation can be initiated from a single initial geometry or a pair of initial and final structures. By incremental addition of new nodes, GSM rapidly leads to a reasonably well converged RP since it avoids placing nodes at high-energy regions of the potential energy surface. GSM has been shown to outperform competing chain-of-states methods that generate and place all the nodes at once because it avoids optimization of high-energy structures in the middle of the RP.
 
 This method operates through three overall phases: growth, optimization, and exact TS search. The growth phase builds the string representing the RP by sequential node addition and optimization until a reasonably converged path is formed. When the string formation is complete, the optimization phase refines the RP, which also creates a guess-geometry for the exact TS search phase. At the last phase, a saddle point search follows the Hessian eigenvector of the TS node that most closely resembles the reaction path, resulting in a reliable TS optimization. In this phase, the non-TS nodes of the RP continue to be optimized, resulting in a simultaneous formation of the exact TS and minimum energy RP.
 
@@ -49,8 +49,8 @@ To run gfstringq.exe:
 4. To run:
  a. NWChem must be available at command line (e.g. source setnw)
  b. export OMP_NUM_THREADS=1
- c. to execute: ./gfstringq.exe jobnumber numberofcores > scratch/paragsmXXXX
- d. initialXXXX.xyz and ISOMERSXXXX must be present in scratch
+ c. to execute: ./gfstringq.exe jobNumber numberOfCores > scratch/paragsmXXXX
+ d. initialXXXX.xyz and ISOMERSXXXX (for SE-GSM) must be present in scratch
 5. example/qmakeg can create a queuing script in scratch/ called go_gsm_dft.qsh
  --add "#PBS -t jobnumber1,jobnumber2,..." at the top of go_gsm_dft.qsh
 
@@ -62,7 +62,7 @@ Analysis:
  --"fr" at the end is a partial Hessian analysis, showing the first 3 vibrational modes
  --comment lines are energies relative to first structure in kcal/mol
 2. paragsmXXXX contains the optimization output
-3. ./status shows the current state of the various runs
+3. ./status shows the current state of the various runs. To use this command you need to be in the directory of running jobs and have the status script in that directory as well.
 
 
 Examples in example/ directory:
