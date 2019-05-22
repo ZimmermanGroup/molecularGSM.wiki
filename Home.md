@@ -217,7 +217,7 @@ of the transformation) need to have the atoms arranged in the same order. If thi
 Obtaining pairs of reactant/product geometries with the correct (matching) atomic arrangement can be achieved 
 in Avogadro and other molecular editors. One can achieve this in Avogadro by adding/removing bonds from the starting structure that correspond to the product/intermediate structure. It is important to avoid adding/deleting atoms as this reorders the atoms within the XYZ file. Lastly, using the force field optimization option in Avogadro should give you an approximate geometry for the product (with the correct order of atoms in the XYZ file) that can be optimized in Q-Chem. A text editor where you can change the order of lines could also be used for this purpose.
 
-### Double-ended Growing String Method (DE-GSM)
+#### Submitting a DE-GSM calculation
 
 First obtain the most recent version of the GSM along with the necessary files and copy them to a new directory. A number of files will be created along with the final stringfile, make sure that your directory is specific enough that the files generated will be easy to distinguish. Example files could be found [here](https://github.com/ZimmermanGroup/molecularGSM/tree/master/TEST).
 
@@ -231,7 +231,7 @@ shortly. Also, one can change the qmakeg file to produce the desired qsub file i
 
 Take your optimized reactant and product files and put them together through the “cat” command:
 
-	$ cat test1.xyz test2.xyz >> scratch/initial0001.xyz 
+	$ cat reactant.xyz product.xyz >> scratch/initial0001.xyz 
 
 Or by using a text editor such as vim. Additional input files are named sequentially: initial0002.xyz, 
 initial0003.xyz … etc.
@@ -245,18 +245,7 @@ or in command line:
 
 ### Single-ended Growing String Method (SE-GSM)
 
-First copy a template directory containing the most recent version of the growing string (gfstringq.exe) along 
-with the necessary files into your home directory (or wherever you plan on running the SE-GSM).  A number of 
-files will be created along with the final stringfile, make sure that your directory is specific enough that the 
-files generated will be easy to distinguish.
-
-&nbsp;&nbsp;&nbsp;&nbsp;__A template directory can be found in:__
-
-&nbsp;&nbsp;&nbsp;&nbsp;/export/zimmerman/ipendlet/GSM_Files/SSM_template	
-
-Please note that the SE-GSM executable (gfstringq.exe) in this directory might not be the most updated version. 
-Check the directory update date by using the ls –la command. The only file that absolutely needs to be updated is 
-the gfstringq.exe file.
+First obtain the most recent version of the GSM along with the necessary files and copy them to a new directory. A number of files will be created along with the final stringfile, make sure that your directory is specific enough that the files generated will be easy to distinguish. Example files could be found [here](https://github.com/ZimmermanGroup/molecularGSM/tree/master/TEST).
 
 Copy the directory to where you would like to run the job and create your queue submission script through the 
 following command:
@@ -266,22 +255,17 @@ $ ./qmakeg
 This should generate a qsub file in the scratch directory named go_gsm_dft.qsh. We will come back to this 
 file shortly.
 
-Take your input files and put them together through the “cat” command:
+Take your input file and copy its contents to initial0001.xyz file:
 
-$ cat test1.xyz >> scratch/initial0001.xyz 
+$ cat reactant.xyz >> scratch/initial0001.xyz 
 
 Or by using a text editor such as vim.  Additional input files are named sequentially: initial0002.xyz, 
 initial0003.xyz … so on. Note that each "initial" file will only have one set of xyz coordinates since
-the SE-GSM only requires the reactant and search coordinates, not both reactant and product. The test1.xyz 
-file is a stand-in for your starting molecule file.
+the SE-GSM only requires the reactant and driving coordinates, not both reactant and product.
 
 Look for the paragraph in the previous section titled “Setting up the GSM” to correctly set up the “qstart” 
 file, which indicates the correct charge/multiplicity for the given geometry as well as the desired level of 
 theory used for the optimization of the nodes of the string. 
-
-From here follow the instructions above outlining the use of the qsub file. All of the default settings 
-should be fine as long as the directories are copied. For more advanced functionality and debugging please 
-consult the advanced section below.
 
 ## Managing QSub Files for DE-GSM/SE-GSM
 
@@ -303,112 +287,47 @@ The key to success in analyzing the output of DE-GSM/SE-GSM jobs is using the to
 $ ./status
 requires the file “status” in the operating directory
 
-$ cat stringfile.xyz00??
-where stringfile.xyz00?? is the output file from the GSM/SSM
-
-An example output from "./status" created from a random directory is as follows:
+An example output from "./status" created from a random directory is as follows. Status by default prints out the last two opt_iter lines from the output file.
 
 [[images/molgsmFig4.png]]
 
-We have done our best to explain the meaning of the following outputs, but this list is incomplete. For future users,
- please fill in any remaining points on this output analysis that we may have missed/mistaken.
-
-Opt_iter: 59  		Displays the number of iterations that the GSM/SSM ran to complete
-Totalgrad: 0.073 	Gradient at the transition state
-Gradrms: 0.007		Gradient root mean square for all nodes
-Tgrads: 1015			total gradients performed to complete the GSM/SSM
-ol(0): 0.91				overlap of the transition state with the (n+1)th Hessian vector. The number in parantheses should 
-									be either 0/1 while the overlap (0.91) should be close to (1.00)
-
-Status by default prints out the last two opt_iter lines from the output file.
-
-opt_iters over: 	
-totalgrad: 	See above
-gradrms:	See above
-tgrads: 	See above
-
-Important information is in the next chunk! This is where all the goodies are. The previous information is 
-only useful for helping to debug or understand the TS run. For almost all purposes (especially when one 
-is just starting with the software) the only needed information is below:
-
-E: 2.7				Transition state energy in kcal/mol. 
-In this case the TS is 2.7 kcal/mol
-
-Erxn: -40.7		ΔH of the rxn in question. It is vital to check the product structure for SSM runs 
-prior to reporting this energy!  
-
-Nmax: 4 			Maximum energy node in the string
-TSnode: 4			Node optimized for TS. Usually, assuming the string grows correctly and there are no issues 
-with  multiple elementary steps in the string (happens frequently in GSM, much less likely in SSM).
-
--XTS-					Well converged TS
--TS-					Moderately converged TS, could be better and might need more refinement
--multistep-		Multi elementary step process between starting and ending structure (GSM)
--FL- 					The reaction proceeds uphill or downhill in energy with no transition state between
-reactants and products
+* opt_iter: 59  	Displays the number of iterations that the GSM/SSM ran to complete.
+* totalgrad: 0.073 	Gradient at the transition state.
+* gradrms: 0.007	Gradient root mean square for all nodes.
+* tgrads: 1015		Total gradients performed to complete the GSM/SSM.
+* ol(0): 0.91		Overlap of the transition state with the (n+1)th Hessian vector. The number in parentheses should be either 0/1 while the overlap (0.91) should be close to (1.00).
+* E: 2.7		Transition state energy in kcal/mol.
+* Erxn: -40.7		ΔH of the rxn in question. It is vital to check the product structure for SSM runs prior to reporting this energy!  
+* nmax: 4 		Number of maximum energy node in the string. Zero indexed.
+* TSnode: 4		Number of node optimized for TS. Usually, assuming the string grows correctly and there are no issues with multiple elementary steps in the string.
+* -XTS-			Well converged TS.
+* -TS-			Moderately converged TS, could be better and might need more refinement.
+* -multistep-		Multi elementary step process between starting and ending structure (GSM).
+* -FL- 			The reaction proceeds uphill or downhill in energy with no transition state between
+reactants and products.
 
 ## Advanced Options
-In addition to the settings listed above there are a number of control factors which can be operated by 
-advanced users. Please do not mess with these settings unless you have experience with the method, or 
-have been specifically told to make a change. These settings can be found in “inpfileq”. The default 
-settings for GSM are shown below:
+In addition to the settings listed above there are a number of control factors which can be operated by advanced users. Please do not modify these settings unless you have experience with the method, or have been specifically told to make a change. These settings can be found in “inpfileq”. The default settings for GSM are shown below:
 
 [[images/molgsmFig5.png]]
 
-The following is a list of what these commands mean and a detailed explanation of what modifications 
-to these settings “should” do. As this program has yet to be robustly tested on numerous structures 
-there is the possibility for job failure if used improperly. Proceed at your own risk. Lastly, if 
-something in the following list is found to be incorrect or incomplete, please contact the website 
-admin to update.
+The following is a list of what these commands mean and a detailed explanation of what modifications to these settings “should” do. Lastly, if something in the following list is found to be incorrect or incomplete, please contact the website admin to update.
 
-SM_TYPE: Toggles between GSM, SSM and FSM (Frozen string method: don’t use it unless told to): 
-use the indicated 3 letter combinations to utilize each of the chosen features
-
-MAX_OPT_ITERS: 	Maximum iterations for each step of the GSM.
-
-STEP_OPT_ITERS: Maximum optimizing iterations for each step of the SSM. If starting structure is not 
-properly optimized jobs can fail if the max opt set by this variable is exceeded!
-
-CONV_TOL: Controls the optimization threshold for nodes. Lower variables forces nodes to be 
-optimized to a higher threshold, but can improve TS finding in difficult systems. Lower tolerances 
-increase run time, but can improve performance if default settings fail to find the desired reaction 
-path. (Especially useful for SSM in tricky/convoluted cases)
-
-ADD_NODE_TOL: Tolerance variable for additional of next node in GSM. Higher numbers will afford 
-fast growth, but decrease accuracy of reaction path identification. 
-
-SCALING: For opt steps. (To the best of my knowledge this feature controls how the step size 
-is adjusted based on the topography of the previous optimization step. If the scaling is increased, 
-the next step size will be the product of the DQMAX setting and the scaling variable. For more rapid 
-adjustment based on the topography of the reaction path, increase this variable. For less automatic 
-adjustment of the step size, decrease this variable.) For the most part, the default setting is fine.
-
-SSM_DQMAX:Changes step size in the SSM. For the most part this setting does not need to be 
-changed. However, when using the SSM the step size can influence the sensitivity of TS finding.
- Increasing this variable will decrease the sensitivity to transition states, while decreasing 
-leads to longer times for convergence, but can be helpful if previous iterations have overshot 
-the desired TS.
-
-GROWTH_DIRECTION: GSM specific toggle which enables user control of growth direction. Typically 
-the default (0) is preferred. However, this is a good toggle for debugging more difficult cases. 
-For new users think of the location of the TS; if the TS favors the product then growth from the 
-product with low tolerance convergence could provide better TS identification. Other combinations 
-are also possible.
-
-INT_THRESH: Detection threshold for intermediate during GSM and SSM growth
-
-INITIAL_OPT: Starting structure optimization performed on the first structure of the input file.
-
-FINAL_OPT: Max number of optimization steps performed on the last node of an SSM run.
-
-TS_FINAL_TYPE: Determines whether rotations are considered causation for termination of the GSM or SSM run.  Typically we are searching for a change in bond connectivity so this value is set to 1 for delta bond.
-
-NNODES: Max number of nodes used for SSM and GSM.  Set this number high (30) for SSM as the convergence criterion typically result in less nodes needed and too small a number for this setting will result in job failure.  For GSM the typical is an odd number ranging from 9-15 with higher values being used for more robust TS finding and lower for simpler systems.
+**SM_TYPE**: Toggles between GSM, SSM and FSM. Use the indicated 3 letter combinations to utilize each of the chosen features.  
+**MAX_OPT_ITERS**: Maximum iterations for each step of the GSM.  
+**STEP_OPT_ITERS**: Maximum optimizing iterations for each step of the SSM. If starting structure is not properly optimized jobs can fail if the max opt set by this variable is exceeded!  
+**CONV_TOL**: Controls the optimization threshold for nodes. Smaller threshold increases the run time, but can improve TS finding in difficult systems.  
+**ADD_NODE_TOL**: Tolerance variable for the addition of next node in GSM. Higher numbers will afford fast growth, but decrease accuracy of reaction path identification.  
+* SCALING: For opt steps. This feature controls how the step size is adjusted based on the topography of the previous optimization step. If the scaling is increased, the next step size will be the product of the DQMAX setting and the scaling variable. For more rapid adjustment based on the topography of the reaction path, increase this variable. For less automatic adjustment of the step size, decrease this variable. For the most part, the default setting is fine.  
+**SSM_DQMAX**: Controls the spacing between the nodes in SSM. In cases where the RP struggles to converge or the optimization of RP fails, decreasing this value might help.  
+**GROWTH_DIRECTION**: GSM specific toggle which enables user control of growth direction. Typically the default (0) is preferred. However, this is a good toggle for debugging more difficult cases. For new users think of the location of the TS; if the TS favors the product then growth from the product with low tolerance convergence could provide better TS identification.  
+**INT_THRESH**: Detection threshold for intermediate during string growth. GSM will not consider structures that have a energy below this threshold as a TS along the RP.  
+**INITIAL_OPT**: Starting structure optimization performed on the first structure of the input file.  
+**FINAL_OPT**: Max number of optimization steps performed on the last node of an SSM run.  
+**TS_FINAL_TYPE**: Determines whether rotations are considered causation for termination of the GSM or SSM run. Typically we are searching for a change in bond connectivity so this value is set to 1 for delta bond.  
+**NNODES**: Max number of nodes used for GSM.  Set this number high (30) for SE-GSM as the convergence criterion typically results in less nodes needed and too small a number for this setting will result in job failure. For DE-GSM the typical is an odd number ranging from 9-15 with higher values being used for identifying multiple TSs along the path.  
 
 # Troubleshooting and FAQS
-As with most group managed software, the best resources are those that are created together. For 
-everyone’s benefit, if you find or experience an error that is not listed below, please add it 
-to the list!
 
 Q: How do I check the progress of specific runs of the growing string?
 A: Check the corresponding paragsm file.
@@ -432,6 +351,12 @@ molecule structure to make sure that charges and spin are in agreement between t
 2. P. M. Zimmerman, “Reliable Transition State Searches Integrated with the Growing String Method,” Journal of Chemical Theory and Computation, 9, 3043-3050 (2013).
 
 3. P. M. Zimmerman, “Single-Ended Transition State Finding with the Growing String Method,” Journal of Computational Chemistry, 36, 601-611 (2015).
+
+4. M. Jafari, P. M. Zimmerman, “Reliable and Efficient Reaction Path and Transition State Finding for Surface Reactions with the Growing String Method,” Journal of Computational Chemistry (2017).
+
+5. A. G. Roessler, P. M. Zimmerman, “Examining the Ways To Bend and Break Reaction Pathways Using Mechanochemistry,” J. Phys. Chem. C, 122, 6996-7004, (2018).
+
+6. C. Aldaz, J. Kammeraad, P. M. Zimmerman, “Discovery of Conical Intersection Mediated Photochemistry with Growing String Methods”, Phys. Chem. Chem. Phys., 20, 27394-27405, (2018).
 
 # External links
 
