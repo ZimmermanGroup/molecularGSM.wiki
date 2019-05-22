@@ -47,28 +47,26 @@ To run gfstringq.exe:
  --default B3LYP/6-31G**
 3. Check inpfileq for string method settings
 4. To run:
- a. NWChem must be available at command line (e.g. source setnw)
- b. export OMP_NUM_THREADS=1
- c. to execute: ./gfstringq.exe jobNumber numberOfCores > scratch/paragsmXXXX
- d. initialXXXX.xyz and ISOMERSXXXX (for SE-GSM) must be present in scratch
-5. example/qmakeg can create a queuing script in scratch/ called go_gsm_dft.qsh
+   * NWChem must be available at command line (e.g. source setnw)
+   * export OMP_NUM_THREADS=1
+   * to execute: ./gfstringq.exe jobNumber numberOfCores > scratch/paragsmXXXX``
+   * initialXXXX.xyz and ISOMERSXXXX (for SE-GSM) must be present in scratch
+
+5. qmakeg can create a queuing script in scratch/ called go_gsm_dft.qsh  
  --add "#PBS -t jobnumber1,jobnumber2,..." at the top of go_gsm_dft.qsh
 
 
 Analysis:
 
-1. stringfile.xyzXXXX contains the reaction path and TS
- --variants on this file w/"g" at the end are growth phase strings
- --"fr" at the end is a partial Hessian analysis, showing the first 3 vibrational modes
- --comment lines are energies relative to first structure in kcal/mol
+1. stringfile.xyzXXXX contains the reaction path and TS . 
+ --variants on this file w/"g" at the end are growth phase strings  
+ --"fr" at the end is a partial Hessian analysis, showing the first 3 vibrational modes  
+ --comment lines are energies relative to first structure in kcal/mol  
 2. paragsmXXXX contains the optimization output
 3. ./status shows the current state of the various runs. To use this command you need to be in the directory of running jobs and have the status script in that directory as well.
 
 
-Examples in example/ directory:
-
-0007: This is a Diels-Alder reaction. initial0007.xyz contains input for SE-GSM (SSM) or DE-GSM (GSM)
-0076: H2 addition to SiH2. initial0076.xyz contains SSM and GSM input.
+Examples can be found in [TEST folder](https://github.com/ZimmermanGroup/molecularGSM/tree/master/TEST).
 
 # Geometry optimization
 The geometry optimization for molecules in gas phase is divided into 4 steps. The procedure is explained using the acetic acid example.
@@ -221,22 +219,17 @@ You can then run the getOptEnergy and makeXYZ executables to obtain the energy o
 
 As this is most likely the first time you have used the growing string methods, we would encourage you to spend 
 a moment to learn how the software operates. Please see the most recent literature papers detailing the functionality 
-of the GSM software (P. M. Zimmerman, “Reliable Transition State Searches Integrated with the Growing String Method,” Journal of Chemical Theory and Computation, 9, 3043-3050 (2013)). As these are fairly technical, please also discuss the program with labmates.  We have included a very general overview of the method here.
+of the GSM software (P. M. Zimmerman, “Reliable Transition State Searches Integrated with the Growing String Method,” Journal of Chemical Theory and Computation, 9, 3043-3050 (2013)). We have included a very general overview of the method here.
 
 The growing string method is a coordinate driving transition state search algorithm developed for use in the 
-Zimmerman group. It is a state-of-the-art transition state (TS) finding method that should operate without much user 
-interaction. Depending on the method the user input varies: for the single ended method the starting structure 
-and bonding changes are required, for the double ended method the start and end point are required (no specific 
-bonding changes need to be input by the user).
+Zimmerman group. It is a state-of-the-art transition state (TS) finding method that should operate without much user interaction. Depending on the method the user input varies: for the single ended method the starting structure and bonding changes are required, for the double ended method the start and end structure are required (no specific bonding changes need to be input by the user).
 
 The method takes the input information and generates a string of “nodes”. These nodes represent various geometric 
 conformations along the reaction tangent (the path that the reaction is taking) (__Figure 1__).
 
 [[images/molgsmFig1.png]]
 
-__Figure 1__. The left picture shows the addition of nodes on the string connecting the starting and end point of an 
-example DE-GSM run. As more nodes are added and subsequently optimized, the string begins to converge toward the 
-transition state. Note how the nodes in the energy diagram on the right increase in energy as they get closer 
+__Figure 1__. The left picture shows the addition of nodes on the string connecting the starting and end structures (nodes 1 and 7) of an example DE-GSM run. As more nodes are added and subsequently optimized, the string begins to converge toward the transition state. Note how the nodes in the energy diagram on the right increase in energy as they get closer 
 to the transition state. This is considered a good profile for evaluation of a single elementary step. In the 
 final portions of a growing string run, the software takes the highest energy node and optimizes the structure 
 along the reaction path toward the transition state.
